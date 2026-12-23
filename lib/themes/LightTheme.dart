@@ -10,21 +10,22 @@ ThemeData lightTheme() {
   final ColorScheme colorScheme = ColorScheme(
     brightness: Brightness.light,
     primary: primaryColor,
-    onPrimary: Colors.white,
+    onPrimary: AppColors.textWhite,
     primaryContainer: primaryLight,
     onPrimaryContainer: primaryDark,
-    secondary: AppColors.gold,
-    onSecondary: Colors.white,
+    secondary: AppColors.brandGold,
+    onSecondary: AppColors.textWhite,
     secondaryContainer: AppColors.goldLight,
     onSecondaryContainer: AppColors.goldDark,
     error: AppColors.error,
-    onError: Colors.white,
-    surface: Colors.white,
+    onError: AppColors.textWhite,
+    surface: AppColors.surface,
     onSurface: AppColors.textPrimary,
   );
 
   return ThemeData(
     useMaterial3: true,
+    brightness: Brightness.light,
     colorScheme: colorScheme,
     scaffoldBackgroundColor: AppColors.scaffoldBackground,
     fontFamily: 'DeskSans',
@@ -33,7 +34,7 @@ ThemeData lightTheme() {
         bodyColor: AppColors.textPrimary,
         displayColor: AppColors.textHeading),
     appBarTheme: const AppBarTheme(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.surface,
       foregroundColor: AppColors.textHeading,
       surfaceTintColor: Colors.transparent,
       toolbarHeight: 72,
@@ -48,20 +49,20 @@ ThemeData lightTheme() {
         letterSpacing: -0.3,
       ),
     ),
-    cardColor: Colors.white,
+    cardColor: AppColors.cardBg,
     cardTheme: CardThemeData(
-      color: Colors.white,
+      color: AppColors.cardBg,
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(24),
-        side: const BorderSide(color: AppColors.brandGoldBorder, width: 1.25),
+        side: const BorderSide(color: AppColors.border, width: 1.2),
       ),
       margin: EdgeInsets.zero,
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: AppColors.inputBg,
-      hoverColor: AppColors.brandGold.withValues(alpha: 0.06),
+      hoverColor: AppColors.primary.withValues(alpha: 0.06),
       contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
       hintStyle: const TextStyle(
         fontFamily: 'DeskSans',
@@ -71,15 +72,15 @@ ThemeData lightTheme() {
       ),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(15),
-        borderSide: const BorderSide(color: AppColors.border),
+        borderSide: const BorderSide(color: AppColors.inputBorder),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(15),
-        borderSide: const BorderSide(color: AppColors.border),
+        borderSide: const BorderSide(color: AppColors.inputBorder),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(15),
-        borderSide: const BorderSide(color: AppColors.brandGold, width: 2.0),
+        borderSide: const BorderSide(color: AppColors.primary, width: 2.0),
       ),
       errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(15),
@@ -93,9 +94,9 @@ ThemeData lightTheme() {
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
         backgroundColor: primaryColor,
-        foregroundColor: Colors.white,
+        foregroundColor: AppColors.textWhite,
         elevation: 0,
-        shadowColor: primaryColor.withValues(alpha: 0.35),
+        shadowColor: primaryColor.withValues(alpha: 0.3),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
         ),
@@ -114,7 +115,7 @@ ThemeData lightTheme() {
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         foregroundColor: primaryColor,
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.surface,
         side: const BorderSide(color: AppColors.border),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
@@ -128,7 +129,7 @@ ThemeData lightTheme() {
       ),
     ),
     dialogTheme: DialogThemeData(
-      backgroundColor: AppColors.scaffoldBackground,
+      backgroundColor: AppColors.surface,
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
       titleTextStyle: const TextStyle(
@@ -143,15 +144,15 @@ ThemeData lightTheme() {
           height: 1.6),
     ),
     bottomSheetTheme: const BottomSheetThemeData(
-      backgroundColor: AppColors.scaffoldBackground,
+      backgroundColor: AppColors.surface,
       surfaceTintColor: Colors.transparent,
-      modalBarrierColor: Color(0x66192542),
+      modalBarrierColor: Color(0x66141824),
       shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
       clipBehavior: Clip.antiAlias,
     ),
     datePickerTheme: DatePickerThemeData(
-      backgroundColor: AppColors.scaffoldBackground,
+      backgroundColor: AppColors.surface,
       headerBackgroundColor: AppColors.primaryLight,
       headerForegroundColor: AppColors.textHeading,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
@@ -168,7 +169,9 @@ ThemeData lightTheme() {
     )),
     snackBarTheme: SnackBarThemeData(
       behavior: SnackBarBehavior.floating,
-      backgroundColor: AppColors.textHeading,
+      backgroundColor: AppColors.headerGreen,
+      contentTextStyle: const TextStyle(
+          fontFamily: 'DeskSans', color: AppColors.textWhite),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
     ),
     dividerTheme: const DividerThemeData(

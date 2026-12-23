@@ -84,13 +84,13 @@ class MessageAttachmentViewerModal extends StatelessWidget {
                           title: title,
                           subtitle: subtitle ?? 'Market attachment')
                     ])),
-            const Divider(height: 1, thickness: 1, color: Color(0xFFE9EDF5)),
+            const Divider(height: 1, thickness: 1, color: AppColors.borderLight),
 
             // Image Preview Area with InteractiveViewer
             Flexible(
               child: Container(
                 width: double.infinity,
-                color: Colors.white,
+                color: AppColors.surface,
                 child: Center(
                   child: hasRemoteUrl
                       ? InteractiveViewer(

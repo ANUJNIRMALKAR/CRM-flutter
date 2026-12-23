@@ -140,7 +140,7 @@ class SettingView extends StatelessWidget {
                                                 style: deskText.copyWith(
                                                   fontSize: 20,
                                                   fontWeight: FontWeight.w700,
-                                                  color: Colors.white,
+                                                  color: AppColors.surface,
                                                 ),
                                               ),
                                             ),
@@ -156,7 +156,7 @@ class SettingView extends StatelessWidget {
                                                   style: deskText.copyWith(
                                                     fontSize: 17,
                                                     fontWeight: FontWeight.w700,
-                                                    color: Colors.white,
+                                                    color: AppColors.surface,
                                                   ),
                                                   maxLines: 1,
                                                   overflow:
@@ -347,7 +347,7 @@ class SettingView extends StatelessWidget {
     return DeskAnimatedPress(
       onTap: onTap,
       child: Material(
-        color: Colors.white,
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(18),
         child: InkWell(
           onTap: onTap,
@@ -461,7 +461,7 @@ class SettingView extends StatelessWidget {
                   ),
                   const SizedBox(width: 6),
                   const Icon(Icons.chevron_right_rounded,
-                      color: Color(0xFF8894AB), size: 20),
+                      color: AppColors.textMuted, size: 20),
                 ],
               )
             : null,

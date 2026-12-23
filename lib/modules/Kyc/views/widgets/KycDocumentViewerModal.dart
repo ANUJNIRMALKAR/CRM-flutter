@@ -85,13 +85,13 @@ class KycDocumentViewerModal extends StatelessWidget {
                       DeskHero(
                           title: title, subtitle: 'Secure document preview')
                     ])),
-            const Divider(height: 1, thickness: 1, color: Color(0xFFE9EDF5)),
+            const Divider(height: 1, thickness: 1, color: AppColors.borderLight),
 
             // Image Preview Area with InteractiveViewer (Zoom & Pan)
             Flexible(
               child: Container(
                 width: double.infinity,
-                color: Colors.white,
+                color: AppColors.surface,
                 child: ClipRRect(
                   borderRadius: const BorderRadius.vertical(
                     bottom: Radius.circular(0),

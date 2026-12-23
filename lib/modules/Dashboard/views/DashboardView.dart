@@ -3,13 +3,13 @@ import 'package:get/get.dart';
 import '../../../themes/colors.dart';
 import '../controllers/DashboardController.dart';
 import '../../MainNav/controllers/MainNavController.dart';
-import '../../Setting/routes/SettingRoutes.dart';
 import '../../Kyc/routes/KycRoutes.dart';
 import 'widgets/KycInitialLockCard.dart';
 import 'widgets/KycUnderReviewCard.dart';
 import '../../Notification/views/NotificationView.dart';
 import 'widgets/ActiveMessagesFeed.dart';
 import '../../../widgets/DeskUi.dart';
+import '../../../widgets/AppDrawer.dart';
 
 /// Highly Optimized, Responsive Dashboard View matching the exact original design
 class DashboardView extends StatelessWidget {
@@ -27,51 +27,83 @@ class DashboardView extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.scaffoldBackground,
-      // 1. Sleek, Modern App Header matching screenshot exactly
+      drawer: const AppDrawer(),
+      // 1. Fixed, Responsive App Header with Drawer Trigger
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(68),
         child: AppBar(
-          backgroundColor: Colors.white,
+          backgroundColor: AppColors.surface,
           elevation: 0,
           scrolledUnderElevation: 0,
           toolbarHeight: 68,
           automaticallyImplyLeading: false,
-          titleSpacing: 20,
+          titleSpacing: 14,
+          bottom: const PreferredSize(
+            preferredSize: Size.fromHeight(1),
+            child: Divider(height: 1, color: AppColors.borderLight),
+          ),
           title: Row(
             children: [
+              Builder(
+                builder: (ctx) => DeskAnimatedPress(
+                  onTap: () => Scaffold.of(ctx).openDrawer(),
+                  pressedScale: 0.92,
+                  child: Container(
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: AppColors.surfaceElevated,
+                      borderRadius: BorderRadius.circular(13),
+                      border: Border.all(color: AppColors.border),
+                    ),
+                    child: const Icon(
+                      Icons.menu_rounded,
+                      size: 21,
+                      color: AppColors.textHeading,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 10),
               Image.asset(
                 'assets/system/logo_icon.png',
-                width: 48,
-                height: 48,
+                width: 38,
+                height: 38,
                 fit: BoxFit.contain,
               ),
-              const SizedBox(width: 12),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: const [
-                  Text(
-                    'NM RESEARCH PARTNER',
-                    style: TextStyle(
-                      fontFamily: 'DeskSans',
-                      fontSize: 12,
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.textHeading,
-                      letterSpacing: 0.2,
+              const SizedBox(width: 10),
+              const Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      'CRM',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontFamily: 'DeskSans',
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w800,
+                        color: AppColors.textHeading,
+                        letterSpacing: 0.2,
+                      ),
                     ),
-                  ),
-                  SizedBox(height: 1),
-                  Text(
-                    'PRIVATE LIMITED · DASHBOARD',
-                    style: TextStyle(
-                      fontFamily: 'DeskSans',
-                      fontSize: 8.5,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.brandGold,
-                      letterSpacing: 0.5,
+                    SizedBox(height: 1),
+                    Text(
+                      'CLIENT PORTAL · DASHBOARD',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontFamily: 'DeskSans',
+                        fontSize: 8.5,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.brandGold,
+                        letterSpacing: 0.5,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ],
           ),
@@ -85,8 +117,9 @@ class DashboardView extends StatelessWidget {
                   width: 40,
                   height: 40,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFEFF2F8),
+                    color: AppColors.surfaceElevated,
                     borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: AppColors.border),
                   ),
                   child: Stack(
                     alignment: Alignment.center,
@@ -95,7 +128,7 @@ class DashboardView extends StatelessWidget {
                         icon: const Icon(
                           Icons.notifications_none_rounded,
                           size: 22,
-                          color: Color(0xFF0F1E36),
+                          color: AppColors.textHeading,
                         ),
                         tooltip: 'Notifications & Alerts',
                         onPressed: () => NotificationView.open(context),
@@ -114,43 +147,33 @@ class DashboardView extends StatelessWidget {
                 ),
               );
             }),
-            const SizedBox(width: 10),
-            DeskAnimatedPress(
-              onTap: () => Get.toNamed(SettingRoutes.setting),
-              pressedScale: 0.92,
-              child: Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                  color: const Color(0xFFEFF2F8),
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                child: IconButton(
-                  icon: const Icon(
-                    Icons.settings_outlined,
-                    size: 22,
-                    color: Color(0xFF0F1E36),
-                  ),
-                  tooltip: 'Setting',
-                  onPressed: () => Get.toNamed(SettingRoutes.setting),
-                ),
-              ),
-            ),
-            const SizedBox(width: 20),
+            const SizedBox(width: 16),
           ],
         ),
       ),
 
-      // 2. Responsive Body with Refresh Indicator
-      body: SafeArea(
-        child: DeskRibbonBackdrop(
+      // 2. Sky-Blue Airy Gradient Canvas + Responsive Body
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Color(0xFFDBEAFE),
+              Color(0xFFEAF3FD),
+              Color(0xFFF3F8FE),
+            ],
+            stops: [0.0, 0.32, 1.0],
+          ),
+        ),
+        child: SafeArea(
           child: RefreshIndicator(
             onRefresh: () async {
               await dashboardController.syncDashboard();
               await mainNavController.syncUserAndKyc();
             },
             color: AppColors.primary,
-          child: LayoutBuilder(
+            child: LayoutBuilder(
             builder: (context, constraints) {
               final isWide = constraints.maxWidth > 700;
               final hPadding = isWide ? 32.0 : 20.0;
@@ -259,129 +282,24 @@ class DashboardView extends StatelessWidget {
     );
   }
 
-  /// Clean, understated Welcome Header with subtle orbital initial & time-aware greeting
+  /// Cardless Animated Editorial Header (no card container)
   Widget _buildOptimizedHeaderCard(DashboardController dashboardController) {
+    final mainNav = Get.isRegistered<MainNavController>()
+        ? Get.find<MainNavController>()
+        : Get.put(MainNavController());
+
     return Obx(() {
       final rawName = dashboardController.clientName.value.trim();
       final name = (rawName.isNotEmpty && rawName != 'Client')
           ? rawName
-          : 'Trader';
-      final displayName = name.endsWith('.') ? name : '$name.';
-      final initial = name.isNotEmpty ? name[0].toUpperCase() : 'T';
-      final hour = DateTime.now().hour;
-      final greeting = hour < 12
-          ? 'Good morning,'
-          : hour < 17
-              ? 'Good afternoon,'
-              : 'Good evening,';
+          : 'Partner Desk';
+      final kyc = mainNav.kycStatus.value;
+      final isVerified = kyc == 'verified';
 
-      return Desk3DTiltCard(
-        borderRadius: 22,
-        child: DeskLiquidGoldBorder(
-          borderRadius: 22,
-          child: Container(
-            decoration: BoxDecoration(
-              gradient: AppColors.headerGradient,
-              borderRadius: BorderRadius.circular(22),
-              boxShadow: AppColors.elevatedShadow,
-            ),
-            clipBehavior: Clip.antiAlias,
-            child: DeskShimmerSweep(
-              sheenColor: AppColors.gold.withValues(alpha: 0.14),
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(18, 18, 18, 12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    DeskScalePopIn(
-                      delay: const Duration(milliseconds: 80),
-                      child: Container(
-                        width: 46,
-                        height: 46,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: Colors.white,
-                          border: Border.all(
-                            color: AppColors.goldBright,
-                            width: 2.2,
-                          ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.2),
-                              blurRadius: 10,
-                              offset: const Offset(0, 4),
-                            ),
-                          ],
-                        ),
-                        child: Center(
-                          child: Text(
-                            initial,
-                            style: const TextStyle(
-                              fontFamily: 'DeskSans',
-                              fontSize: 18,
-                              fontWeight: FontWeight.w800,
-                              color: AppColors.primary,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            greeting,
-                            style: deskText.copyWith(
-                              fontSize: 11.5,
-                              fontWeight: FontWeight.w500,
-                              color: Colors.white.withValues(alpha: 0.78),
-                            ),
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            displayName,
-                            style: const TextStyle(
-                              fontFamily: 'DeskSans',
-                              fontSize: 18.5,
-                              fontWeight: FontWeight.w700,
-                              color: Colors.white,
-                              letterSpacing: -0.2,
-                            ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                          const SizedBox(height: 3),
-                          Text(
-                            'Market research & regulatory portal',
-                            style: deskText.copyWith(
-                              fontSize: 11,
-                              color: AppColors.goldBright.withValues(alpha: 0.92),
-                              fontWeight: FontWeight.w500,
-                            ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 10),
-                const DeskCometWave(
-                  color: AppColors.goldBright,
-                  height: 20,
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-      ),
+      return _AnimatedDeskHeader(
+        clientName: name,
+        isVerified: isVerified,
+        kycStatus: kyc,
       );
     });
   }
@@ -478,6 +396,173 @@ class DashboardView extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _AnimatedDeskHeader extends StatefulWidget {
+  final String clientName;
+  final bool isVerified;
+  final String kycStatus;
+
+  const _AnimatedDeskHeader({
+    required this.clientName,
+    required this.isVerified,
+    required this.kycStatus,
+  });
+
+  @override
+  State<_AnimatedDeskHeader> createState() => _AnimatedDeskHeaderState();
+}
+
+class _AnimatedDeskHeaderState extends State<_AnimatedDeskHeader>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+  late final Animation<double> _badgeFade;
+  late final Animation<double> _titleFade;
+  late final Animation<Offset> _titleSlide;
+  late final Animation<double> _subFade;
+  late final Animation<double> _line;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1250),
+    )..forward();
+
+    _badgeFade = CurvedAnimation(
+      parent: _controller,
+      curve: const Interval(0.0, 0.45, curve: Curves.easeOut),
+    );
+    _titleFade = CurvedAnimation(
+      parent: _controller,
+      curve: const Interval(0.18, 0.68, curve: Curves.easeOut),
+    );
+    _titleSlide = Tween<Offset>(
+      begin: const Offset(0, 18),
+      end: Offset.zero,
+    ).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: const Interval(0.18, 0.72, curve: Curves.easeOutCubic),
+      ),
+    );
+    _subFade = CurvedAnimation(
+      parent: _controller,
+      curve: const Interval(0.45, 0.88, curve: Curves.easeOut),
+    );
+    _line = CurvedAnimation(
+      parent: _controller,
+      curve: const Interval(0.55, 1.0, curve: Curves.easeOutCubic),
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final statusText = widget.isVerified
+        ? 'ACTIVE & VERIFIED'
+        : widget.kycStatus == 'pending'
+            ? 'KYC IN REVIEW'
+            : 'ACTION REQUIRED';
+
+    return AnimatedBuilder(
+      animation: _controller,
+      builder: (context, _) {
+        return Padding(
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Opacity(
+                opacity: _badgeFade.value,
+                child: Row(
+                  children: [
+                    Container(
+                      width: 8,
+                      height: 8,
+                      decoration: BoxDecoration(
+                        color: widget.isVerified
+                            ? AppColors.success
+                            : AppColors.primary,
+                        shape: BoxShape.circle,
+                        boxShadow: [
+                          BoxShadow(
+                            color: (widget.isVerified
+                                    ? AppColors.success
+                                    : AppColors.primary)
+                                .withValues(alpha: 0.45),
+                            blurRadius: 8,
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      statusText,
+                      style: deskText.copyWith(
+                        fontSize: 10.5,
+                        fontWeight: FontWeight.w800,
+                        color: AppColors.primaryDark,
+                        letterSpacing: 1.5,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 8),
+              Opacity(
+                opacity: _titleFade.value,
+                child: Transform.translate(
+                  offset: _titleSlide.value,
+                  child: Text(
+                    widget.clientName,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: deskText.copyWith(
+                      fontSize: 28,
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.textHeading,
+                      letterSpacing: -0.6 + (1.0 - _titleFade.value) * 2.0,
+                      height: 1.15,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 6),
+              Opacity(
+                opacity: _subFade.value,
+                child: Text(
+                  'SEBI-compliant research & advisory workspace',
+                  style: deskText.copyWith(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.textSecondary,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 14),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(4),
+                child: Container(
+                  width: 96 * _line.value,
+                  height: 3.5,
+                  decoration: const BoxDecoration(
+                    gradient: AppColors.primaryGradient,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }

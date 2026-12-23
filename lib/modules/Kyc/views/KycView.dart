@@ -166,7 +166,7 @@ class KycView extends StatelessWidget {
         margin: const EdgeInsets.fromLTRB(24, 12, 24, 4),
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: AppColors.surface,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(color: AppColors.goldBorder.withValues(alpha: 0.7)),
           boxShadow: AppColors.cardShadow,
@@ -363,7 +363,7 @@ class KycView extends StatelessWidget {
                 'Select Gender',
                 style: TextStyle(
                     fontFamily: 'DeskSans',
-                    color: Color(0xFF94A3B8),
+                    color: AppColors.textMuted,
                     fontSize: 13.5),
               ),
               decoration: _buildInputDecor(
@@ -394,7 +394,7 @@ class KycView extends StatelessWidget {
                 'Select Marital Status',
                 style: TextStyle(
                     fontFamily: 'DeskSans',
-                    color: Color(0xFF94A3B8),
+                    color: AppColors.textMuted,
                     fontSize: 13.5),
               ),
               decoration: _buildInputDecor(
@@ -611,7 +611,7 @@ class KycView extends StatelessWidget {
                   'Select Annual Income',
                   style: TextStyle(
                       fontFamily: 'DeskSans',
-                      color: Color(0xFF94A3B8),
+                      color: AppColors.textMuted,
                       fontSize: 13.5),
                 ),
                 decoration: _buildInputDecor(
@@ -646,7 +646,7 @@ class KycView extends StatelessWidget {
                   'Select Occupation',
                   style: TextStyle(
                       fontFamily: 'DeskSans',
-                      color: Color(0xFF94A3B8),
+                      color: AppColors.textMuted,
                       fontSize: 13.5),
                 ),
                 decoration: _buildInputDecor(
@@ -681,7 +681,7 @@ class KycView extends StatelessWidget {
                   'Select Trading Experience',
                   style: TextStyle(
                       fontFamily: 'DeskSans',
-                      color: Color(0xFF94A3B8),
+                      color: AppColors.textMuted,
                       fontSize: 13.5),
                 ),
                 decoration: _buildInputDecor(
@@ -716,7 +716,7 @@ class KycView extends StatelessWidget {
                   'Select Risk Appetite',
                   style: TextStyle(
                       fontFamily: 'DeskSans',
-                      color: Color(0xFF94A3B8),
+                      color: AppColors.textMuted,
                       fontSize: 13.5),
                 ),
                 decoration: _buildInputDecor(
@@ -928,7 +928,7 @@ class KycView extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: AppColors.brandGoldBorder, width: 1.2),
         boxShadow: AppColors.cardShadow,
@@ -1139,12 +1139,12 @@ class KycView extends StatelessWidget {
           width: 76,
           height: 76,
           decoration: BoxDecoration(
-            color: const Color(0xFFFEF3C7),
+            color: AppColors.warningBg,
             shape: BoxShape.circle,
-            border: Border.all(color: const Color(0xFFFDE68A), width: 1.5),
+            border: Border.all(color: AppColors.warningBorder, width: 1.5),
             boxShadow: [
               BoxShadow(
-                color: const Color(0xFFD97706).withValues(alpha: 0.12),
+                color: AppColors.warning.withValues(alpha: 0.14),
                 blurRadius: 16,
                 offset: const Offset(0, 6),
               ),
@@ -1153,7 +1153,7 @@ class KycView extends StatelessWidget {
           child: const Icon(
             Icons.lock_clock_rounded,
             size: 38,
-            color: Color(0xFFD97706),
+            color: AppColors.warning,
           ),
         ),
       ),
@@ -1189,9 +1189,9 @@ class KycView extends StatelessWidget {
       Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: AppColors.surface,
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: const Color(0xFFFDE68A)),
+          border: Border.all(color: AppColors.warningBorder),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.03),
@@ -1212,7 +1212,7 @@ class KycView extends StatelessWidget {
                     fontFamily: 'DeskSans',
                     fontSize: 10,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF94A3B8),
+                    color: AppColors.textMuted,
                     letterSpacing: 0.5,
                   ),
                 ),
@@ -1231,9 +1231,9 @@ class KycView extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
               decoration: BoxDecoration(
-                color: const Color(0xFFFEF3C7),
+                color: AppColors.warningBg,
                 borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: const Color(0xFFFDE68A)),
+                border: Border.all(color: AppColors.warningBorder),
               ),
               child: const Row(
                 mainAxisSize: MainAxisSize.min,
@@ -1247,7 +1247,7 @@ class KycView extends StatelessWidget {
                       fontFamily: 'DeskSans',
                       fontSize: 11,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFFD97706),
+                      color: AppColors.warning,
                     ),
                   ),
                 ],

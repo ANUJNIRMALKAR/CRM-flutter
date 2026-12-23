@@ -13,7 +13,7 @@ class KycInitialLockCard extends StatelessWidget {
       delay: const Duration(milliseconds: 90),
       child: Container(
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: AppColors.surface,
           borderRadius: BorderRadius.circular(24),
           border: Border.all(color: AppColors.brandGoldBorder, width: 1.2),
           boxShadow: AppColors.elevatedShadow,
@@ -46,7 +46,7 @@ class KycInitialLockCard extends StatelessWidget {
                         ),
                         child: const Icon(
                           Icons.verified_user_outlined,
-                          color: Colors.white,
+                          color: AppColors.surface,
                           size: 24,
                         ),
                       ),

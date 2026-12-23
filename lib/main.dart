@@ -32,7 +32,7 @@ class NMResearchPartnerApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
-      title: 'NM Research Partner',
+      title: 'CRM',
       debugShowCheckedModeBanner: false,
       theme: lightTheme(),
       defaultTransition: Transition.cupertino,

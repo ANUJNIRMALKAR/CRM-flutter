@@ -4,7 +4,7 @@ class Config {
   /// flutter run --dart-define=API_BASE_URL=https://your-api.example.com
   static const String baseUrl = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'https://nm.techspiderhunter.com/',
+    defaultValue: 'https://crm.techspiderhunter.com/',
   );
 
 

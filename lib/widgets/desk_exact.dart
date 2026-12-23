@@ -65,7 +65,7 @@ class DeskAppBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) => AppBar(
         automaticallyImplyLeading: false,
         toolbarHeight: 68,
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.surface,
         surfaceTintColor: Colors.transparent,
         titleSpacing: 0,
         leadingWidth: 72,
@@ -80,11 +80,11 @@ class DeskAppBar extends StatelessWidget implements PreferredSizeWidget {
                 ? Image.asset('assets/system/logo_icon.png',
                     fit: BoxFit.contain)
                 : Material(
-                    color: const Color(0xFFF8FAFC),
+                    color: AppColors.surfaceElevated,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(13),
                       side: const BorderSide(
-                          color: AppColors.brandGoldBorder, width: 1.1),
+                          color: AppColors.border, width: 1.1),
                     ),
                     clipBehavior: Clip.antiAlias,
                     child: InkWell(
@@ -107,7 +107,7 @@ class DeskAppBar extends StatelessWidget implements PreferredSizeWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('NM RESEARCH PARTNER',
+              const Text('CRM',
                   style: TextStyle(
                       fontFamily: 'DeskSans',
                       fontSize: 13,
@@ -115,7 +115,7 @@ class DeskAppBar extends StatelessWidget implements PreferredSizeWidget {
                       color: AppColors.textHeading,
                       letterSpacing: 0.2)),
               const SizedBox(height: 1),
-              Text('PRIVATE LIMITED · ${group.toUpperCase()}',
+              Text('CLIENT PORTAL · ${group.toUpperCase()}',
                   style: const TextStyle(
                       fontFamily: 'DeskSans',
                       fontSize: 8.5,
@@ -183,9 +183,9 @@ class DeskNote extends StatelessWidget {
               BoxConstraints(minHeight: 94 + (description.length ~/ 34) * 21.0),
           padding: const EdgeInsets.fromLTRB(18, 17, 18, 14),
           decoration: BoxDecoration(
-              color: Colors.white,
+              color: AppColors.surface,
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: color.withValues(alpha: 0.16)),
+              border: Border.all(color: color.withValues(alpha: 0.25)),
               boxShadow: AppColors.cardShadow),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
@@ -259,9 +259,9 @@ class DeskRow extends StatelessWidget {
         onTap: onTap,
         child: Container(
             decoration: BoxDecoration(
-                color: Colors.white,
+                color: AppColors.surface,
                 borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: AppColors.brandGoldBorder, width: 1.2),
+                border: Border.all(color: AppColors.border, width: 1.2),
                 boxShadow: AppColors.cardShadow),
             child: Material(
                 color: Colors.transparent,
@@ -439,7 +439,7 @@ class DeskButton extends StatelessWidget {
           ]),
           child: Material(
               color: secondary
-                  ? Colors.white
+                  ? AppColors.surfaceElevated
                   : onPressed == null
                       ? AppColors.surfaceSecondary
                       : Colors.transparent,
@@ -547,7 +547,7 @@ InputDecoration deskInputDecoration(
       prefixIcon: prefixIcon ?? const DeskInputMarker(),
       prefixIconConstraints: const BoxConstraints(minWidth: 32, minHeight: 32),
       filled: true,
-      fillColor: enabled ? const Color(0xFFF8FAFC) : const Color(0xFFE7EBF3),
+      fillColor: enabled ? AppColors.inputBg : AppColors.surfaceSecondary,
       hoverColor: AppColors.brandGold.withValues(alpha: 0.06),
       isDense: true,
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
@@ -623,7 +623,7 @@ class DeskUpload extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-            color: Colors.white,
+            color: AppColors.surface,
             border: Border.all(color: AppColors.border),
             borderRadius: BorderRadius.circular(20)),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -661,7 +661,7 @@ class DeskUpload extends StatelessWidget {
                     padding:
                         const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                     decoration: BoxDecoration(
-                        color: const Color(0xFFF1EEFF),
+                        color: AppColors.primaryLight,
                         borderRadius: BorderRadius.circular(8)),
                     child: Text(
                         attached
@@ -769,7 +769,7 @@ class DeskCard extends StatelessWidget {
     required this.child,
     this.padding = const EdgeInsets.all(22),
     this.margin,
-    this.color = Colors.white,
+    this.color = AppColors.surface,
     this.borderRadius = 22,
     this.showShadow = true,
     this.border,
@@ -781,7 +781,7 @@ class DeskCard extends StatelessWidget {
       margin: margin,
       padding: padding,
       decoration: BoxDecoration(
-        color: color ?? Colors.white,
+        color: color ?? AppColors.surface,
         borderRadius: BorderRadius.circular(borderRadius),
         border: border ?? Border.all(color: AppColors.brandGoldBorder, width: 1.2),
         boxShadow: showShadow ? AppColors.cardShadow : null,
@@ -948,9 +948,9 @@ class DeskSegmentedTabs extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(30),
-        border: Border.all(color: AppColors.brandGoldBorder, width: 1.2),
+        border: Border.all(color: AppColors.border, width: 1.2),
         boxShadow: AppColors.cardShadow,
       ),
       child: Row(

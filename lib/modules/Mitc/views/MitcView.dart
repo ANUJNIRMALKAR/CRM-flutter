@@ -182,7 +182,7 @@ class MitcView extends StatelessWidget {
                 height: 100,
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: AppColors.surface,
                     borderRadius: BorderRadius.circular(20)),
                 child: Image.network(
                   profile.secureSignatureUrl,
@@ -193,7 +193,7 @@ class MitcView extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Icon(Icons.draw_rounded,
-                            color: Color(0xFF94A3B8), size: 20),
+                            color: AppColors.textMuted, size: 20),
                         SizedBox(width: 8),
                         Flexible(
                             child: Text(
@@ -202,7 +202,7 @@ class MitcView extends StatelessWidget {
                             fontFamily: 'DeskSans',
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
-                            color: Color(0xFF65728B),
+                            color: AppColors.textSecondary,
                           ),
                         )),
                       ],
@@ -343,7 +343,7 @@ class MitcView extends StatelessWidget {
                   height: 110,
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF1F3FA),
+                    color: AppColors.surfaceElevated,
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(color: AppColors.primary, width: 1.5),
                   ),
@@ -359,11 +359,11 @@ class MitcView extends StatelessWidget {
                           child: Container(
                             padding: const EdgeInsets.all(5),
                             decoration: const BoxDecoration(
-                              color: Color(0xFFEF4444),
+                              color: AppColors.error,
                               shape: BoxShape.circle,
                             ),
                             child: const Icon(Icons.close,
-                                color: Colors.white, size: 14),
+                                color: AppColors.surface, size: 14),
                           ),
                         ),
                       ),
@@ -379,7 +379,7 @@ class MitcView extends StatelessWidget {
                       onPressed: () =>
                           controller.pickSignature(ImageSource.gallery),
                       style: OutlinedButton.styleFrom(
-                        side: const BorderSide(color: Color(0xFFCBD5E1)),
+                        side: const BorderSide(color: AppColors.border),
                         shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(10)),
                         padding: const EdgeInsets.symmetric(
@@ -408,7 +408,7 @@ class MitcView extends StatelessWidget {
                       onPressed: () =>
                           controller.pickSignature(ImageSource.camera),
                       style: OutlinedButton.styleFrom(
-                        side: const BorderSide(color: Color(0xFFCBD5E1)),
+                        side: const BorderSide(color: AppColors.border),
                         shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(10)),
                         padding: const EdgeInsets.symmetric(
@@ -462,7 +462,7 @@ class MitcView extends StatelessWidget {
                             style: TextStyle(
                                 fontFamily: 'DeskSans',
                                 fontSize: 12,
-                                color: Color(0xFF334155),
+                                color: AppColors.textSecondary,
                                 height: 1.35),
                           ),
                         ),
@@ -494,11 +494,11 @@ class MitcView extends StatelessWidget {
                         const SizedBox(width: 10),
                         const Expanded(
                           child: Text(
-                            'I accept the NM Research Partner SEBI regulatory compliance policies & conditions.',
+                            'I accept the CRM SEBI regulatory compliance policies & conditions.',
                             style: TextStyle(
                                 fontFamily: 'DeskSans',
                                 fontSize: 12,
-                                color: Color(0xFF334155),
+                                color: AppColors.textSecondary,
                                 height: 1.35),
                           ),
                         ),
@@ -569,7 +569,7 @@ class MitcView extends StatelessWidget {
             if (isPan) LengthLimitingTextInputFormatter(10),
           ],
           style: const TextStyle(
-              fontFamily: 'DeskSans', fontSize: 14, color: Color(0xFF192542)),
+              fontFamily: 'DeskSans', fontSize: 14, color: AppColors.textHeading),
           decoration:
               deskInputDecoration(hintText: hint, suffixIcon: suffixIcon),
         ),

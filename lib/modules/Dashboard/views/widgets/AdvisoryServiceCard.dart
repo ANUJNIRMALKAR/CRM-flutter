@@ -88,7 +88,7 @@ class AdvisoryServiceCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: AppColors.brandGoldBorder, width: 1.2),
         boxShadow: [

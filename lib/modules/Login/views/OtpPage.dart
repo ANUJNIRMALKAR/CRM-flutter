@@ -15,7 +15,7 @@ class OtpPage extends StatefulWidget {
 
 class _OtpPageState extends State<OtpPage> {
   static const Color primaryBlue = AppColors.primary;
-  static const Color deepNavy = Color(0xFF192542);
+  static const Color deepNavy = AppColors.textHeading;
 
   late final OtpController controller;
   final FocusNode _otpFocus = FocusNode();
@@ -117,7 +117,7 @@ class _OtpPageState extends State<OtpPage> {
                             ? AppColors.primaryLight
                             : isActive
                                 ? AppColors.goldLight.withValues(alpha: 0.45)
-                                : Colors.white,
+                                : AppColors.surfaceElevated,
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(
                           color: isActive

@@ -8,7 +8,7 @@ class TradingPillBadge extends StatelessWidget {
   const TradingPillBadge({
     super.key,
     this.height = 48,
-    this.title = 'NM Research Partner',
+    this.title = 'CRM',
   });
 
   @override
@@ -37,13 +37,17 @@ class TradingLogoBadge extends StatelessWidget {
       height: size,
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: const Color(0xFFFFFFFF),
         borderRadius: BorderRadius.circular(size * 0.25),
+        border: Border.all(
+          color: const Color(0x443B82F6),
+          width: 1.2,
+        ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.08),
-            blurRadius: 6,
-            offset: const Offset(0, 2),
+            color: const Color(0xFF3B82F6).withValues(alpha: 0.12),
+            blurRadius: 8,
+            offset: const Offset(0, 3),
           ),
         ],
       ),
@@ -75,7 +79,7 @@ class TradingBrandLogo extends StatelessWidget {
     this.iconSize = 44,
     this.fontSize = 26,
     this.showSubtitle = true,
-    this.subtitle = 'PRIVATE LIMITED',
+    this.subtitle = 'CLIENT DESK',
   });
 
   @override

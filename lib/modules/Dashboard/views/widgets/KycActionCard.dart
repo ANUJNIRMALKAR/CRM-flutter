@@ -11,15 +11,11 @@ class KycActionCard extends StatelessWidget {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Color(0xFF192542), Color(0xFF192542)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
+        gradient: AppColors.headerGradient,
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF192542).withValues(alpha: 0.18),
+            color: AppColors.primary.withValues(alpha: 0.18),
             blurRadius: 18,
             offset: const Offset(0, 8),
           ),
@@ -53,14 +49,14 @@ class KycActionCard extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 10, vertical: 5),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFEF3C7),
+                        color: AppColors.warningBg,
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: const Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Icon(Icons.warning_amber_rounded,
-                              color: Color(0xFFD97706), size: 14),
+                              color: AppColors.warning, size: 14),
                           SizedBox(width: 5),
                           Text(
                             'Action Required',
@@ -68,19 +64,19 @@ class KycActionCard extends StatelessWidget {
                               fontFamily: 'DeskSans',
                               fontSize: 11,
                               fontWeight: FontWeight.w700,
-                              color: Color(0xFFD97706),
+                              color: AppColors.warning,
                             ),
                           ),
                         ],
                       ),
                     ),
-                    const Text(
+                    Text(
                       'SEBI Mandate',
                       style: TextStyle(
                         fontFamily: 'DeskSans',
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF94A3B8),
+                        color: AppColors.textWhite.withValues(alpha: 0.8),
                       ),
                     ),
                   ],
@@ -92,17 +88,17 @@ class KycActionCard extends StatelessWidget {
                     fontFamily: 'DeskSans',
                     fontSize: 18,
                     fontWeight: FontWeight.w600,
-                    color: Colors.white,
+                    color: AppColors.textWhite,
                     letterSpacing: -0.2,
                   ),
                 ),
                 const SizedBox(height: 6),
-                const Text(
+                Text(
                   'As mandated by SEBI (Research Analysts) Regulations, 2014, complete verification to unlock premium research calls & advisory feeds.',
                   style: TextStyle(
                     fontFamily: 'DeskSans',
                     fontSize: 12.5,
-                    color: Color(0xFFCBD5E1),
+                    color: AppColors.textWhite.withValues(alpha: 0.8),
                     height: 1.4,
                   ),
                 ),
@@ -130,7 +126,7 @@ class KycActionCard extends StatelessWidget {
                             fontFamily: 'DeskSans',
                             fontSize: 14,
                             fontWeight: FontWeight.w700,
-                            color: Colors.white,
+                            color: AppColors.textWhite,
                           ),
                         ),
                         SizedBox(width: 8),

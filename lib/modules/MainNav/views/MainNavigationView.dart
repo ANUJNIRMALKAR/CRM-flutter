@@ -38,79 +38,77 @@ class MainNavigationView extends StatelessWidget {
           )),
       bottomNavigationBar: Obx(() {
         final activeIdx = controller.currentIndex.value.clamp(0, 3);
-        return Container(
-          decoration: BoxDecoration(
-            color: Colors.white,
-            border: const Border(
-              top: BorderSide(color: AppColors.brandGoldBorder, width: 1.0),
+        return SafeArea(
+          top: false,
+          child: Container(
+            margin: const EdgeInsets.fromLTRB(14, 6, 14, 12),
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
+            decoration: BoxDecoration(
+              color: AppColors.bottomNavBg,
+              borderRadius: BorderRadius.circular(24),
+              border: Border.all(color: AppColors.border, width: 1.1),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.45),
+                  blurRadius: 22,
+                  offset: const Offset(0, 8),
+                ),
+                BoxShadow(
+                  color: AppColors.primary.withValues(alpha: 0.08),
+                  blurRadius: 12,
+                  offset: const Offset(0, -2),
+                ),
+              ],
             ),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.primary.withValues(alpha: 0.06),
-                blurRadius: 16,
-                offset: const Offset(0, -4),
-              ),
-            ],
-          ),
-          child: SafeArea(
-            top: false,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-              child: Row(
-                children: List.generate(items.length, (i) {
-                  final active = i == activeIdx;
-                  final item = items[i];
-                  return Expanded(
-                    child: GestureDetector(
-                      onTap: () => controller.changeTab(i),
-                      behavior: HitTestBehavior.opaque,
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 220),
-                        curve: Curves.easeOutCubic,
-                        padding: const EdgeInsets.symmetric(
-                            vertical: 8, horizontal: 6),
-                        decoration: BoxDecoration(
-                          color: active
-                              ? AppColors.primaryLight
-                              : Colors.transparent,
-                          borderRadius: BorderRadius.circular(14),
-                          border: active
-                              ? Border.all(
-                                  color: AppColors.brandGoldBorder, width: 1.0)
-                              : null,
-                        ),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              item.icon,
-                              size: 21,
+            child: Row(
+              children: List.generate(items.length, (i) {
+                final active = i == activeIdx;
+                final item = items[i];
+                return Expanded(
+                  child: GestureDetector(
+                    onTap: () => controller.changeTab(i),
+                    behavior: HitTestBehavior.opaque,
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 220),
+                      curve: Curves.easeOutCubic,
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 8, horizontal: 6),
+                      decoration: BoxDecoration(
+                        gradient: active ? AppColors.primaryGradient : null,
+                        borderRadius: BorderRadius.circular(18),
+                        boxShadow: active ? AppColors.glowPrimary : null,
+                      ),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            item.icon,
+                            size: 20,
+                            color: active
+                                ? AppColors.textWhite
+                                : AppColors.textMuted,
+                          ),
+                          const SizedBox(height: 3),
+                          Text(
+                            item.label,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontFamily: 'DeskSans',
+                              fontSize: 10.5,
+                              fontWeight:
+                                  active ? FontWeight.w700 : FontWeight.w500,
                               color: active
-                                  ? AppColors.primary
-                                  : AppColors.textMuted,
+                                  ? AppColors.textWhite
+                                  : AppColors.textSecondary,
                             ),
-                            const SizedBox(height: 3),
-                            Text(
-                              item.label,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontFamily: 'DeskSans',
-                                fontSize: 11,
-                                fontWeight:
-                                    active ? FontWeight.w700 : FontWeight.w500,
-                                color: active
-                                    ? AppColors.primary
-                                    : AppColors.textSecondary,
-                              ),
-                            ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
                     ),
-                  );
-                }),
-              ),
+                  ),
+                );
+              }),
             ),
           ),
         );

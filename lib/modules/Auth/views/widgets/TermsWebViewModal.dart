@@ -42,7 +42,7 @@ class _TermsWebViewModalState extends State<TermsWebViewModal> {
     super.initState();
     _controller = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
-      ..setBackgroundColor(Colors.white)
+      ..setBackgroundColor(AppColors.surface)
       ..setNavigationDelegate(
         NavigationDelegate(
           onProgress: (int progress) {
@@ -96,7 +96,7 @@ class _TermsWebViewModalState extends State<TermsWebViewModal> {
             width: 44,
             height: 4,
             decoration: BoxDecoration(
-              color: const Color(0xFFCBD5E1),
+              color: AppColors.border,
               borderRadius: BorderRadius.circular(10),
             ),
           ),
@@ -144,12 +144,12 @@ class _TermsWebViewModalState extends State<TermsWebViewModal> {
           if (_isLoading)
             LinearProgressIndicator(
               value: _progress > 0 ? _progress : null,
-              backgroundColor: const Color(0xFFE2E8F0),
+              backgroundColor: AppColors.surfaceElevated,
               valueColor: AlwaysStoppedAnimation<Color>(AppColors.primary),
               minHeight: 2.5,
             )
           else
-            const Divider(height: 1, thickness: 1, color: Color(0xFFE9EDF5)),
+            const Divider(height: 1, thickness: 1, color: AppColors.borderLight),
 
           // Body: WebView or Error Fallback
           Expanded(

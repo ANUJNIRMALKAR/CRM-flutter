@@ -39,7 +39,7 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 
       const channel = AndroidNotificationChannel(
         'moneyara_urgent_heads_up_v3',
-        'NM Research Partner Notifications',
+        'CRM Notifications',
         description:
             'Real-time compliance alerts, KYC/MITC updates, and trade advisories.',
         importance: Importance.max,
@@ -53,7 +53,7 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
           ?.createNotificationChannel(channel);
 
       final title =
-          message.data['title'] ?? message.data['subject'] ?? 'NM Research Partner Alert';
+          message.data['title'] ?? message.data['subject'] ?? 'CRM Alert';
       final body = message.data['body'] ??
           message.data['message'] ??
           message.data['text'] ??
@@ -66,7 +66,7 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
           channelDescription: channel.description,
           importance: Importance.max,
           priority: Priority.max,
-          ticker: 'NM Research Partner Alert',
+          ticker: 'CRM Alert',
           category: AndroidNotificationCategory.message,
           visibility: NotificationVisibility.public,
           icon: 'ic_stat_moneyara',
@@ -100,7 +100,7 @@ class FirebaseService {
 
   static const AndroidNotificationChannel _channel = AndroidNotificationChannel(
     'moneyara_urgent_heads_up_v3',
-    'NM Research Partner Notifications',
+    'CRM Notifications',
     description:
         'Real-time compliance alerts, KYC/MITC updates, and trade advisories.',
     importance: Importance.max,
@@ -346,7 +346,7 @@ class FirebaseService {
     final title = message.notification?.title ??
         message.data['title'] ??
         message.data['subject'] ??
-        'NM Research Partner Alert';
+        'CRM Alert';
     final body = message.notification?.body ??
         message.data['body'] ??
         message.data['message'] ??
@@ -359,7 +359,7 @@ class FirebaseService {
       channelDescription: _channel.description,
       importance: Importance.max,
       priority: Priority.max,
-      ticker: 'NM Research Partner Alert',
+      ticker: 'CRM Alert',
       category: AndroidNotificationCategory.message,
       visibility: NotificationVisibility.public,
       icon: 'ic_stat_moneyara',
@@ -369,7 +369,7 @@ class FirebaseService {
       styleInformation: BigTextStyleInformation(
         body,
         contentTitle: title,
-        summaryText: 'NM Research Partner',
+        summaryText: 'CRM',
       ),
     );
 
@@ -398,7 +398,7 @@ class FirebaseService {
     try {
       final title = message.notification?.title ??
           message.data['title'] ??
-          'NM Research Partner Alert';
+          'CRM Alert';
       final body = message.notification?.body ??
           message.data['body'] ??
           message.data['message'] ??

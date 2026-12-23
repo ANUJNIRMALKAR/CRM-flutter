@@ -45,7 +45,7 @@ class GlobalRequest {
     );
   }
 
-  static String get defaultBaseUrl => 'https://nm.techspiderhunter.com/';
+  static String get defaultBaseUrl => 'https://crm.techspiderhunter.com/';
 
   static String get currentBaseUrl {
     final custom = LocalStorage.read(LocalStorage.customBaseUrlKey);

@@ -56,13 +56,13 @@ class ServiceExpiredUnderProgressCard extends StatelessWidget {
           children: [
             const Text(
               'Please connect with our team to renew your services and reactivate market recommendations:',
-              style: TextStyle(fontSize: 12.5, color: Color(0xFF64748B), height: 1.35),
+              style: TextStyle(fontSize: 12.5, color: AppColors.textSecondary, height: 1.35),
             ),
             const SizedBox(height: 12),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               decoration: BoxDecoration(
-                color: const Color(0xFFF1F5F9),
+                color: AppColors.surfaceElevated,
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Row(
@@ -74,7 +74,7 @@ class ServiceExpiredUnderProgressCard extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 13.5,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF0F172A),
+                      color: AppColors.textHeading,
                     ),
                   ),
                 ],
@@ -108,10 +108,10 @@ class ServiceExpiredUnderProgressCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
-          color: const Color(0xFFFECACA),
+          color: AppColors.errorBorder,
           width: 1,
         ),
         boxShadow: [
@@ -133,7 +133,7 @@ class ServiceExpiredUnderProgressCard extends StatelessWidget {
               vertical: 3,
             ),
             decoration: BoxDecoration(
-              color: const Color(0xFFFFF1F2),
+              color: AppColors.errorBg,
               borderRadius: BorderRadius.circular(20),
               border: Border.all(color: const Color(0xFFFECACA)),
             ),
@@ -143,7 +143,7 @@ class ServiceExpiredUnderProgressCard extends StatelessWidget {
                 Icon(
                   Icons.hourglass_top_rounded,
                   size: 11,
-                  color: Color(0xFFDC2626),
+                  color: AppColors.error,
                 ),
                 SizedBox(width: 4),
                 Text(
@@ -151,7 +151,7 @@ class ServiceExpiredUnderProgressCard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 9,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xFFDC2626),
+                    color: AppColors.error,
                     letterSpacing: 0.3,
                   ),
                 ),
@@ -166,12 +166,12 @@ class ServiceExpiredUnderProgressCard extends StatelessWidget {
             width: 34,
             height: 34,
             decoration: const BoxDecoration(
-              color: Color(0xFFFFF1F2),
+              color: AppColors.errorBg,
               shape: BoxShape.circle,
             ),
             child: const Icon(
               Icons.lock_clock_rounded,
-              color: Color(0xFFDC2626),
+              color: AppColors.error,
               size: 19,
             ),
           ),
@@ -185,7 +185,7 @@ class ServiceExpiredUnderProgressCard extends StatelessWidget {
             style: TextStyle(
               fontSize: 14.5,
               fontWeight: FontWeight.w800,
-              color: Color(0xFF0F172A),
+              color: AppColors.textHeading,
               letterSpacing: -0.2,
               height: 1.15,
             ),
@@ -199,7 +199,7 @@ class ServiceExpiredUnderProgressCard extends StatelessWidget {
             textAlign: TextAlign.center,
             style: const TextStyle(
               fontSize: 11,
-              color: Color(0xFF64748B),
+              color: AppColors.textSecondary,
               height: 1.25,
             ),
           ),
@@ -215,10 +215,10 @@ class ServiceExpiredUnderProgressCard extends StatelessWidget {
                 vertical: 4,
               ),
               decoration: BoxDecoration(
-                color: const Color(0xFFFFFBFB),
+                color: AppColors.surfaceElevated,
                 borderRadius: BorderRadius.circular(9),
                 border: Border.all(
-                  color: const Color(0xFFFEE2E2),
+                  color: AppColors.errorBorder,
                 ),
               ),
               child: Column(
@@ -231,7 +231,7 @@ class ServiceExpiredUnderProgressCard extends StatelessWidget {
                         Icon(
                           Icons.history_toggle_off_rounded,
                           size: 12,
-                          color: Color(0xFFDC2626),
+                          color: AppColors.error,
                         ),
                         SizedBox(width: 5),
                         Text(
@@ -239,7 +239,7 @@ class ServiceExpiredUnderProgressCard extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 9,
                             fontWeight: FontWeight.w800,
-                            color: Color(0xFF64748B),
+                            color: AppColors.textSecondary,
                             letterSpacing: 0.4,
                           ),
                         ),
@@ -250,7 +250,7 @@ class ServiceExpiredUnderProgressCard extends StatelessWidget {
                   const Divider(
                     height: 1,
                     thickness: 0.7,
-                    color: Color(0xFFFEE2E2),
+                    color: AppColors.errorBg,
                   ),
 
                   ...services.asMap().entries.map((entry) {
@@ -272,7 +272,7 @@ class ServiceExpiredUnderProgressCard extends StatelessWidget {
                                   style: const TextStyle(
                                     fontSize: 11,
                                     fontWeight: FontWeight.w600,
-                                    color: Color(0xFF1E293B),
+                                    color: AppColors.textHeading,
                                     height: 1.2,
                                   ),
                                 ),
@@ -289,7 +289,7 @@ class ServiceExpiredUnderProgressCard extends StatelessWidget {
                                     style: const TextStyle(
                                       fontSize: 10,
                                       fontWeight: FontWeight.w600,
-                                      color: Color(0xFFDC2626),
+                                      color: AppColors.error,
                                       height: 1.2,
                                     ),
                                   ),
@@ -301,7 +301,7 @@ class ServiceExpiredUnderProgressCard extends StatelessWidget {
                                 style: TextStyle(
                                   fontSize: 11,
                                   fontWeight: FontWeight.w700,
-                                  color: Color(0xFF64748B),
+                                  color: AppColors.textSecondary,
                                 ),
                               ),
                             ],
@@ -312,7 +312,7 @@ class ServiceExpiredUnderProgressCard extends StatelessWidget {
                           const Divider(
                             height: 1,
                             thickness: 0.6,
-                            color: Color(0xFFF1F5F9),
+                            color: AppColors.surfaceElevated,
                           ),
                       ],
                     );
@@ -331,10 +331,10 @@ class ServiceExpiredUnderProgressCard extends StatelessWidget {
               vertical: 5,
             ),
             decoration: BoxDecoration(
-              color: const Color(0xFFFFFBEB),
+              color: AppColors.warningBg,
               borderRadius: BorderRadius.circular(7),
               border: Border.all(
-                color: const Color(0xFFFDE68A),
+                color: AppColors.warningBorder,
                 width: 0.7,
               ),
             ),
@@ -343,7 +343,7 @@ class ServiceExpiredUnderProgressCard extends StatelessWidget {
                 Icon(
                   Icons.info_outline_rounded,
                   size: 12,
-                  color: Color(0xFFD97706),
+                  color: AppColors.warning,
                 ),
                 SizedBox(width: 5),
                 Expanded(
@@ -351,7 +351,7 @@ class ServiceExpiredUnderProgressCard extends StatelessWidget {
                     'Live market calls will resume immediately upon subscription renewal.',
                     style: TextStyle(
                       fontSize: 10,
-                      color: Color(0xFF92400E),
+                      color: AppColors.warning,
                       height: 1.2,
                     ),
                   ),
@@ -371,18 +371,18 @@ class ServiceExpiredUnderProgressCard extends StatelessWidget {
               icon: const Icon(
                 Icons.phone_in_talk_rounded,
                 size: 14,
-                color: Colors.white,
+                color: AppColors.surface,
               ),
               label: const Text(
                 'Contact Advisory Desk / Renew',
                 style: TextStyle(
                   fontSize: 11.5,
                   fontWeight: FontWeight.w700,
-                  color: Colors.white,
+                  color: AppColors.surface,
                 ),
               ),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFDC2626),
+                backgroundColor: AppColors.error,
                 foregroundColor: Colors.white,
                 elevation: 0,
                 padding: const EdgeInsets.symmetric(horizontal: 6),
@@ -407,14 +407,14 @@ class ServiceExpiredUnderProgressCard extends StatelessWidget {
             icon: const Icon(
               Icons.refresh_rounded,
               size: 13,
-              color: Color(0xFF64748B),
+              color: AppColors.textSecondary,
             ),
             label: const Text(
               'Check Renewal Status',
               style: TextStyle(
                 fontSize: 10.5,
                 fontWeight: FontWeight.w600,
-                color: Color(0xFF64748B),
+                color: AppColors.textSecondary,
               ),
             ),
           ),

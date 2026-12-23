@@ -1,5 +1,7 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../../themes/colors.dart';
 import '../../../widgets/DeskUi.dart';
 import '../controllers/SplashControllers.dart';
 
@@ -11,61 +13,71 @@ class SplashIndex extends StatefulWidget {
 }
 
 class _SplashIndexState extends State<SplashIndex>
-    with TickerProviderStateMixin {
-  late final AnimationController _introController;
-  late final AnimationController _orbitController;
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _cinema;
+  late final Animation<double> _bgReveal;
+  late final Animation<double> _arcSweep;
   late final Animation<double> _logoScale;
   late final Animation<double> _logoFade;
-  late final Animation<double> _textFade;
-  late final Animation<Offset> _textSlide;
+  late final Animation<double> _titleFade;
+  late final Animation<Offset> _titleSlide;
+  late final Animation<double> _lineExpand;
+  late final Animation<double> _footerFade;
 
   @override
   void initState() {
     super.initState();
-    _introController = AnimationController(
+    _cinema = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 1200),
+      duration: const Duration(milliseconds: 1900),
     );
-    _orbitController = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 5),
-    )..repeat();
 
-    _logoScale = Tween<double>(begin: 0.72, end: 1.0).animate(
+    _bgReveal = CurvedAnimation(
+      parent: _cinema,
+      curve: const Interval(0.0, 0.5, curve: Curves.easeOut),
+    );
+    _arcSweep = CurvedAnimation(
+      parent: _cinema,
+      curve: const Interval(0.15, 0.68, curve: Curves.easeInOutCubic),
+    );
+    _logoScale = Tween<double>(begin: 0.76, end: 1.0).animate(
       CurvedAnimation(
-        parent: _introController,
-        curve: const Interval(0.0, 0.65, curve: Curves.easeOutBack),
+        parent: _cinema,
+        curve: const Interval(0.12, 0.62, curve: Curves.easeOutBack),
       ),
     );
-    _logoFade = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(
-        parent: _introController,
-        curve: const Interval(0.0, 0.5, curve: Curves.easeOut),
-      ),
+    _logoFade = CurvedAnimation(
+      parent: _cinema,
+      curve: const Interval(0.12, 0.45, curve: Curves.easeOut),
     );
-    _textFade = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(
-        parent: _introController,
-        curve: const Interval(0.32, 0.9, curve: Curves.easeOut),
-      ),
+    _titleFade = CurvedAnimation(
+      parent: _cinema,
+      curve: const Interval(0.45, 0.80, curve: Curves.easeOut),
     );
-    _textSlide = Tween<Offset>(
-      begin: const Offset(0, 18),
+    _titleSlide = Tween<Offset>(
+      begin: const Offset(0, 22),
       end: Offset.zero,
     ).animate(
       CurvedAnimation(
-        parent: _introController,
-        curve: const Interval(0.32, 0.95, curve: Curves.easeOutCubic),
+        parent: _cinema,
+        curve: const Interval(0.45, 0.82, curve: Curves.easeOutCubic),
       ),
     );
+    _lineExpand = CurvedAnimation(
+      parent: _cinema,
+      curve: const Interval(0.55, 0.88, curve: Curves.easeOutCubic),
+    );
+    _footerFade = CurvedAnimation(
+      parent: _cinema,
+      curve: const Interval(0.68, 1.0, curve: Curves.easeOut),
+    );
 
-    _introController.forward();
+    _cinema.forward();
   }
 
   @override
   void dispose() {
-    _introController.dispose();
-    _orbitController.dispose();
+    _cinema.dispose();
     super.dispose();
   }
 
@@ -75,297 +87,198 @@ class _SplashIndexState extends State<SplashIndex>
       init: SplashController(),
       builder: (controller) {
         return Scaffold(
-          body: Container(
-            width: double.infinity,
-            height: double.infinity,
-            decoration: const BoxDecoration(
-              gradient: RadialGradient(
-                center: Alignment(0, -0.25),
-                radius: 1.25,
-                colors: [
-                  Color(0xFF0E5E50),
-                  Color(0xFF08352E),
-                  Color(0xFF051D1A),
-                ],
-                stops: [0.0, 0.55, 1.0],
-              ),
-            ),
-            child: Stack(
-              children: [
-                // Subtle animated market candlestick & wave horizon
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                  height: 170,
-                  child: IgnorePointer(
-                    child: AnimatedBuilder(
-                      animation: _orbitController,
-                      builder: (context, _) => CustomPaint(
-                        painter: _SplashHorizonPainter(
-                          phase: _orbitController.value,
+          backgroundColor: const Color(0xFF4B93EC),
+          body: AnimatedBuilder(
+            animation: _cinema,
+            builder: (context, _) {
+              return Container(
+                width: double.infinity,
+                height: double.infinity,
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      Color(0xFF3B82F6),
+                      Color(0xFF60A5FA),
+                      Color(0xFFBBD9FA),
+                      Color(0xFFEAF3FD),
+                    ],
+                    stops: [0.0, 0.35, 0.72, 1.0],
+                  ),
+                ),
+                child: Stack(
+                  children: [
+                    // Subtle cinematic diagonal spotlight
+                    Positioned.fill(
+                      child: Opacity(
+                        opacity: _bgReveal.value,
+                        child: CustomPaint(
+                          painter: _CinematicBackdropPainter(
+                            progress: _bgReveal.value,
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                ),
-                // Ambient drifting glow orbs
-                const Positioned(
-                  top: -60,
-                  right: -40,
-                  child: DeskFloatingOrb(
-                    size: 240,
-                    color: Color(0x4034D399),
-                    driftY: 16,
-                  ),
-                ),
-                const Positioned(
-                  bottom: -70,
-                  left: -50,
-                  child: DeskFloatingOrb(
-                    size: 220,
-                    color: Color(0x331E7E3E),
-                    driftY: 14,
-                    duration: Duration(seconds: 6),
-                  ),
-                ),
 
-                SafeArea(
-                  child: Center(
-                    child: SingleChildScrollView(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 28, vertical: 24),
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 420),
+                    SafeArea(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 28, vertical: 24),
                         child: Column(
-                          mainAxisSize: MainAxisSize.min,
                           children: [
-                            // Cinematic Double-Ring Circular Emblem
-                            AnimatedBuilder(
-                              animation: _introController,
-                              builder: (context, child) => Opacity(
-                                opacity: _logoFade.value,
-                                child: Transform.scale(
-                                  scale: _logoScale.value,
-                                  child: child,
-                                ),
+                            // Top subtle badge
+                            Opacity(
+                              opacity: _titleFade.value,
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 14, vertical: 6),
+                                    decoration: BoxDecoration(
+                                      color: AppColors.textWhite
+                                          .withValues(alpha: 0.08),
+                                      borderRadius: BorderRadius.circular(30),
+                                      border: Border.all(
+                                        color: AppColors.brandGold
+                                            .withValues(alpha: 0.4),
+                                      ),
+                                    ),
+                                    child: Text(
+                                      'CRM · CLIENT DESK',
+                                      style: deskText.copyWith(
+                                        fontSize: 9.5,
+                                        fontWeight: FontWeight.w700,
+                                        color: AppColors.textWhite,
+                                        letterSpacing: 1.8,
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
-                              child: DeskSonarRing(
-                                size: 170,
-                                color: const Color(0xFF34D399),
+                            ),
+
+                            const Spacer(),
+
+                            // Cinematic Emblem Reveal + Self-Drawing Arc
+                            Opacity(
+                              opacity: _logoFade.value,
+                              child: Transform.scale(
+                                scale: _logoScale.value,
                                 child: SizedBox(
-                                  width: 158,
-                                  height: 158,
+                                  width: 148,
+                                  height: 148,
                                   child: Stack(
-                                  alignment: Alignment.center,
-                                  children: [
-                                    // Outer pulsing glow
-                                    Container(
-                                      width: 152,
-                                      height: 152,
-                                      decoration: BoxDecoration(
-                                        shape: BoxShape.circle,
-                                        gradient: RadialGradient(
-                                          colors: [
-                                            const Color(0xFF34D399)
-                                                .withValues(alpha: 0.35),
-                                            const Color(0xFF0F9D7A)
-                                                .withValues(alpha: 0.14),
-                                            Colors.transparent,
+                                    alignment: Alignment.center,
+                                    children: [
+                                      CustomPaint(
+                                        size: const Size(148, 148),
+                                        painter: _CinematicArcPainter(
+                                          sweep: _arcSweep.value,
+                                        ),
+                                      ),
+                                      Container(
+                                        width: 112,
+                                        height: 112,
+                                        padding: const EdgeInsets.all(14),
+                                        decoration: BoxDecoration(
+                                          color: AppColors.surface,
+                                          borderRadius:
+                                              BorderRadius.circular(30),
+                                          boxShadow: [
+                                            BoxShadow(
+                                              color: AppColors.brandGold
+                                                  .withValues(alpha: 0.25),
+                                              blurRadius: 28,
+                                              offset: const Offset(0, 10),
+                                            ),
                                           ],
                                         ),
-                                      ),
-                                    ),
-                                    // Outer counter-rotating subtle dashed/glow ring
-                                    RotationTransition(
-                                      turns: Tween<double>(begin: 1, end: 0)
-                                          .animate(_orbitController),
-                                      child: Container(
-                                        width: 136,
-                                        height: 136,
-                                        padding: const EdgeInsets.all(2),
-                                        decoration: BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          gradient: SweepGradient(
-                                            colors: [
-                                              Colors.white
-                                                  .withValues(alpha: 0.0),
-                                              const Color(0xFF6EE7B7)
-                                                  .withValues(alpha: 0.85),
-                                              Colors.white
-                                                  .withValues(alpha: 0.0),
-                                              const Color(0xFF2DD4BF)
-                                                  .withValues(alpha: 0.55),
-                                              Colors.white
-                                                  .withValues(alpha: 0.0),
-                                            ],
-                                          ),
-                                        ),
-                                        child: Container(
-                                          decoration: const BoxDecoration(
-                                            shape: BoxShape.circle,
-                                            color: Color(0xFF08352E),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                    // Inner forward-rotating orbital ring
-                                    RotationTransition(
-                                      turns: _orbitController,
-                                      child: Container(
-                                        width: 118,
-                                        height: 118,
-                                        padding: const EdgeInsets.all(3),
-                                        decoration: const BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          gradient: SweepGradient(
-                                            colors: [
-                                              Color(0xFF34D399),
-                                              Color(0xFF0F9D7A),
-                                              Color(0xFF2DD4BF),
-                                              Color(0x22FFFFFF),
-                                              Color(0xFF34D399),
-                                            ],
-                                          ),
-                                        ),
-                                        child: Container(
-                                          decoration: const BoxDecoration(
-                                            shape: BoxShape.circle,
-                                            color: Color(0xFF08352E),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                    // Crisp circular white logo disc
-                                    Container(
-                                      width: 112,
-                                      height: 112,
-                                      padding: const EdgeInsets.all(6),
-                                      decoration: BoxDecoration(
-                                        shape: BoxShape.circle,
-                                        color: Colors.white,
-                                        border: Border.all(
-                                          color: const Color(0xFF34D399),
-                                          width: 2.5,
-                                        ),
-                                        boxShadow: [
-                                          BoxShadow(
-                                            color: Colors.black
-                                                .withValues(alpha: 0.32),
-                                            blurRadius: 24,
-                                            offset: const Offset(0, 8),
-                                          ),
-                                        ],
-                                      ),
-                                      child: ClipOval(
                                         child: Image.asset(
                                           'assets/system/logo_icon.png',
                                           fit: BoxFit.contain,
                                         ),
                                       ),
-                                    ),
                                     ],
                                   ),
                                 ),
                               ),
                             ),
 
-                            const SizedBox(height: 22),
+                            const SizedBox(height: 30),
 
-                            // Staggered Brand Typography + Market Sparkline
-                            AnimatedBuilder(
-                              animation: _introController,
-                              builder: (context, child) => Opacity(
-                                opacity: _textFade.value,
-                                child: Transform.translate(
-                                  offset: _textSlide.value,
-                                  child: child,
-                                ),
-                              ),
-                              child: Column(
-                                children: [
-                                  Text(
-                                    'NM RESEARCH PARTNER',
-                                    textAlign: TextAlign.center,
-                                    style: deskText.copyWith(
-                                      fontSize: 18,
-                                      fontWeight: FontWeight.w800,
-                                      color: Colors.white,
-                                      letterSpacing: 1.0,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 8),
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 12, vertical: 5),
-                                    decoration: BoxDecoration(
-                                      color: const Color(0xFF34D399)
-                                          .withValues(alpha: 0.14),
-                                      borderRadius: BorderRadius.circular(20),
-                                      border: Border.all(
-                                        color: const Color(0xFF34D399)
-                                            .withValues(alpha: 0.45),
-                                      ),
-                                    ),
-                                    child: Text(
-                                      'PRIVATE LIMITED · ADVISORY DESK',
+                            // Staggered Title & Expanding Coral Accent Line
+                            Opacity(
+                              opacity: _titleFade.value,
+                              child: Transform.translate(
+                                offset: _titleSlide.value,
+                                child: Column(
+                                  children: [
+                                    Text(
+                                      'CRM',
                                       textAlign: TextAlign.center,
                                       style: deskText.copyWith(
-                                        fontSize: 9.5,
-                                        fontWeight: FontWeight.w700,
-                                        color: const Color(0xFF6EE7B7),
-                                        letterSpacing: 1.6,
+                                        fontSize: 21,
+                                        fontWeight: FontWeight.w800,
+                                        color: AppColors.textWhite,
+                                        letterSpacing: 1.3,
                                       ),
                                     ),
-                                  ),
-                                  const SizedBox(height: 16),
-                                  Text(
-                                    'Research, with clarity.',
-                                    textAlign: TextAlign.center,
-                                    style: deskText.copyWith(
-                                      fontSize: 15,
-                                      fontWeight: FontWeight.w500,
-                                      color:
-                                          Colors.white.withValues(alpha: 0.85),
-                                    ),
-                                  ),
-                                  const SizedBox(height: 20),
-                                  const SizedBox(
-                                    width: 210,
-                                    child: DeskCometWave(
-                                      color: Color(0xFF34D399),
-                                      height: 36,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 28),
-                                  ClipRRect(
-                                    borderRadius: BorderRadius.circular(4),
-                                    child: SizedBox(
-                                      width: 170,
-                                      child: LinearProgressIndicator(
-                                        minHeight: 3.5,
-                                        backgroundColor:
-                                            Colors.white.withValues(alpha: 0.14),
-                                        color: const Color(0xFF34D399),
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(height: 14),
-                                  Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      const DeskPulseDot(
-                                          color: Color(0xFF34D399), size: 6),
-                                      const SizedBox(width: 8),
-                                      Text(
-                                        'Preparing your workspace',
-                                        style: deskText.copyWith(
-                                          fontSize: 12,
-                                          color: Colors.white
-                                              .withValues(alpha: 0.72),
+                                    const SizedBox(height: 14),
+                                    ClipRRect(
+                                      borderRadius: BorderRadius.circular(4),
+                                      child: Container(
+                                        width: 76 * _lineExpand.value,
+                                        height: 3.5,
+                                        decoration: const BoxDecoration(
+                                          gradient: AppColors.goldGradient,
                                         ),
                                       ),
-                                    ],
+                                    ),
+                                    const SizedBox(height: 14),
+                                    Text(
+                                      'Research, with clarity.',
+                                      textAlign: TextAlign.center,
+                                      style: deskText.copyWith(
+                                        fontSize: 14.5,
+                                        fontWeight: FontWeight.w500,
+                                        color: AppColors.textWhite
+                                            .withValues(alpha: 0.8),
+                                        letterSpacing: 0.3,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+
+                            const Spacer(),
+
+                            // Cinematic Bottom Progress
+                            Opacity(
+                              opacity: _footerFade.value,
+                              child: Column(
+                                children: [
+                                  ClipRRect(
+                                    borderRadius: BorderRadius.circular(6),
+                                    child: SizedBox(
+                                      width: 180,
+                                      child: LinearProgressIndicator(
+                                        minHeight: 3.5,
+                                        backgroundColor: AppColors.primary
+                                            .withValues(alpha: 0.16),
+                                        color: AppColors.primaryDark,
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 12),
+                                  Text(
+                                    'Securing your workspace...',
+                                    style: deskText.copyWith(
+                                      fontSize: 11.5,
+                                      color: AppColors.textSecondary,
+                                    ),
                                   ),
                                 ],
                               ),
@@ -374,10 +287,10 @@ class _SplashIndexState extends State<SplashIndex>
                         ),
                       ),
                     ),
-                  ),
+                  ],
                 ),
-              ],
-            ),
+              );
+            },
           ),
         );
       },
@@ -385,70 +298,66 @@ class _SplashIndexState extends State<SplashIndex>
   }
 }
 
-class _SplashHorizonPainter extends CustomPainter {
-  final double phase;
-  const _SplashHorizonPainter({required this.phase});
+class _CinematicBackdropPainter extends CustomPainter {
+  final double progress;
+  const _CinematicBackdropPainter({required this.progress});
 
   @override
   void paint(Canvas canvas, Size size) {
-    final wavePaint = Paint()
-      ..color = const Color(0xFF34D399).withValues(alpha: 0.10)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.4;
+    final beam = Paint()
+      ..shader = LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [
+          AppColors.brandGold.withValues(alpha: 0.10 * progress),
+          Colors.transparent,
+        ],
+      ).createShader(Rect.fromLTWH(0, 0, size.width, size.height));
 
-    final path = Path();
-    for (double x = 0; x <= size.width; x += 6) {
-      final norm = x / size.width;
-      final y = size.height * 0.58 +
-          16 *
-              (0.6 * (1 - norm) + 0.4) *
-              (phase < 0.5
-                  ? (norm * 6.28 + phase * 6.28).sinApprox()
-                  : (norm * 6.28 + phase * 6.28).sinApprox());
-      if (x == 0) {
-        path.moveTo(x, y);
-      } else {
-        path.lineTo(x, y);
-      }
-    }
-    canvas.drawPath(path, wavePaint);
-
-    // Subtle candlesticks across the bottom horizon
-    final candlePaint = Paint()
-      ..color = const Color(0xFF34D399).withValues(alpha: 0.08)
-      ..strokeWidth = 1.5
-      ..strokeCap = StrokeCap.round;
-
-    const count = 14;
-    final spacing = size.width / count;
-    for (int i = 0; i < count; i++) {
-      final x = spacing * (i + 0.5);
-      final h = 16.0 + ((i * 13) % 28);
-      final top = size.height - 26.0 - h - ((i * 7) % 18);
-      canvas.drawLine(Offset(x, top - 6), Offset(x, top + h + 6), candlePaint);
-      canvas.drawRRect(
-        RRect.fromRectAndRadius(
-          Rect.fromLTWH(x - 3, top, 6, h),
-          const Radius.circular(1.5),
-        ),
-        candlePaint,
-      );
-    }
+    final path = Path()
+      ..moveTo(0, 0)
+      ..lineTo(size.width * 0.65, 0)
+      ..lineTo(size.width * 0.25, size.height)
+      ..lineTo(0, size.height)
+      ..close();
+    canvas.drawPath(path, beam);
   }
 
   @override
-  bool shouldRepaint(covariant _SplashHorizonPainter oldDelegate) =>
-      oldDelegate.phase != phase;
+  bool shouldRepaint(covariant _CinematicBackdropPainter oldDelegate) =>
+      oldDelegate.progress != progress;
 }
 
-extension on double {
-  double sinApprox() {
-    // Fast smooth sine approximation for wave horizon
-    final x = this % 6.28318530718;
-    final norm = x > 3.14159265359 ? x - 6.28318530718 : x;
-    const b = 4 / 3.14159265359;
-    const c = -4 / (3.14159265359 * 3.14159265359);
-    final y = b * norm + c * norm * norm.abs();
-    return 0.225 * (y * y.abs() - y) + y;
+class _CinematicArcPainter extends CustomPainter {
+  final double sweep;
+  const _CinematicArcPainter({required this.sweep});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Offset.zero & size;
+    final paint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.6
+      ..strokeCap = StrokeCap.round
+      ..shader = const SweepGradient(
+        colors: [
+          AppColors.brandGold,
+          AppColors.goldBright,
+          Color(0xFF6366F1),
+          AppColors.brandGold,
+        ],
+      ).createShader(rect);
+
+    canvas.drawArc(
+      rect.deflate(4),
+      -math.pi / 2,
+      math.pi * 2 * sweep,
+      false,
+      paint,
+    );
   }
+
+  @override
+  bool shouldRepaint(covariant _CinematicArcPainter oldDelegate) =>
+      oldDelegate.sweep != sweep;
 }

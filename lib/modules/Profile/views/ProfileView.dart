@@ -18,13 +18,14 @@ class ProfileView extends StatelessWidget {
         : Get.put(ProfileController());
 
     return Scaffold(
+      backgroundColor: AppColors.scaffoldBackground,
       appBar: DeskAppBar(
-        group: 'Account',
+        group: 'Profile',
         onBack: () => deskPop(context),
         actions: [
           IconButton(
             tooltip: 'Refresh Profile',
-            icon: const Icon(Icons.refresh_rounded),
+            icon: const Icon(Icons.refresh_rounded, color: AppColors.primary),
             onPressed: controller.loadProfile,
           ),
         ],
@@ -34,39 +35,22 @@ class ProfileView extends StatelessWidget {
         child: DeskBody(
           onRefresh: controller.loadProfile,
           children: [
-            const DeskFadeSlideIn(
-              delay: Duration(milliseconds: 40),
-              child: DeskHero(
-                title: 'Client Profile & Records',
-                subtitle:
-                    'Manage your account identity, security, and advisory compliance.',
-              ),
-            ),
-            const SizedBox(height: 20),
-
-            // 1. Executive Profile & KYC Status Card
+            // 1. Sky-Blue Executive Profile Banner
             DeskFadeSlideIn(
-              delay: const Duration(milliseconds: 90),
-              child: Desk3DTiltCard(
-                borderRadius: 24,
-                child: DeskLiquidGoldBorder(
-                  borderRadius: 24,
-                  child: Container(
-                    padding: const EdgeInsets.all(22),
-                    decoration: BoxDecoration(
-                      gradient: AppColors.headerGradient,
-                      borderRadius: BorderRadius.circular(24),
-                      boxShadow: AppColors.elevatedShadow,
-                    ),
-                    clipBehavior: Clip.antiAlias,
-                    child: DeskShimmerSweep(
-                      sheenColor: AppColors.gold.withValues(alpha: 0.14),
-                      child: Column(
+              delay: const Duration(milliseconds: 40),
+              child: Container(
+                padding: const EdgeInsets.all(22),
+                decoration: BoxDecoration(
+                  gradient: AppColors.headerGradient,
+                  borderRadius: BorderRadius.circular(26),
+                  boxShadow: AppColors.elevatedShadow,
+                ),
+                child: Column(
                   children: [
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        // Avatar with interactive Camera overlay
+                        // Avatar with Camera Overlay
                         GestureDetector(
                           onTap: controller.isUploadingAvatar.value
                               ? null
@@ -78,20 +62,20 @@ class ProfileView extends StatelessWidget {
                                 final name = controller.clientName.value;
                                 final url = controller.profileImageUrl.value;
                                 return Container(
-                                  width: 76,
-                                  height: 76,
+                                  width: 74,
+                                  height: 74,
                                   clipBehavior: Clip.antiAlias,
                                   decoration: BoxDecoration(
-                                    color: Colors.white,
+                                    color: AppColors.surface,
                                     shape: BoxShape.circle,
                                     border: Border.all(
-                                      color: AppColors.goldBright,
+                                      color: AppColors.textWhite,
                                       width: 2.5,
                                     ),
                                     boxShadow: [
                                       BoxShadow(
                                         color: Colors.black
-                                            .withValues(alpha: 0.18),
+                                            .withValues(alpha: 0.14),
                                         blurRadius: 12,
                                         offset: const Offset(0, 4),
                                       ),
@@ -100,10 +84,12 @@ class ProfileView extends StatelessWidget {
                                   child: controller.isUploadingAvatar.value
                                       ? const Center(
                                           child: SizedBox(
-                                            width: 26,
-                                            height: 26,
+                                            width: 24,
+                                            height: 24,
                                             child: CircularProgressIndicator(
-                                                strokeWidth: 2.5),
+                                              strokeWidth: 2.5,
+                                              color: AppColors.primary,
+                                            ),
                                           ),
                                         )
                                       : url != null && url.isNotEmpty
@@ -123,24 +109,24 @@ class ProfileView extends StatelessWidget {
                                   width: 26,
                                   height: 26,
                                   decoration: BoxDecoration(
-                                    color: AppColors.gold,
+                                    color: AppColors.primaryDark,
                                     shape: BoxShape.circle,
                                     border: Border.all(
-                                        color: Colors.white, width: 2),
+                                        color: AppColors.textWhite, width: 2),
                                   ),
                                   child: const Icon(
                                     Icons.camera_alt_rounded,
                                     size: 13,
-                                    color: Colors.white,
+                                    color: AppColors.textWhite,
                                   ),
                                 ),
                               ),
                             ],
                           ),
                         ),
-                        const SizedBox(width: 18),
+                        const SizedBox(width: 16),
 
-                        // Name, Email, Copyable Client ID
+                        // Name, Email, Copyable Account ID
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -151,8 +137,8 @@ class ProfileView extends StatelessWidget {
                                         : 'Client User',
                                     style: deskText.copyWith(
                                       fontSize: 19,
-                                      fontWeight: FontWeight.w700,
-                                      color: Colors.white,
+                                      fontWeight: FontWeight.w800,
+                                      color: AppColors.textWhite,
                                       letterSpacing: -0.3,
                                     ),
                                     maxLines: 1,
@@ -163,13 +149,13 @@ class ProfileView extends StatelessWidget {
                                     controller.clientEmail.value,
                                     style: deskText.copyWith(
                                       fontSize: 12.5,
-                                      color:
-                                          Colors.white.withValues(alpha: 0.8),
+                                      color: AppColors.textWhite
+                                          .withValues(alpha: 0.9),
                                     ),
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                   )),
-                              const SizedBox(height: 8),
+                              const SizedBox(height: 9),
 
                               // Copyable Account ID Pill
                               Obx(() {
@@ -194,14 +180,15 @@ class ProfileView extends StatelessWidget {
                                   borderRadius: BorderRadius.circular(8),
                                   child: Container(
                                     padding: const EdgeInsets.symmetric(
-                                        horizontal: 9, vertical: 4),
+                                        horizontal: 10, vertical: 4.5),
                                     decoration: BoxDecoration(
-                                      color:
-                                          Colors.white.withValues(alpha: 0.14),
+                                      color: AppColors.textWhite
+                                          .withValues(alpha: 0.22),
                                       borderRadius: BorderRadius.circular(8),
                                       border: Border.all(
-                                          color: Colors.white
-                                              .withValues(alpha: 0.22)),
+                                        color: AppColors.textWhite
+                                            .withValues(alpha: 0.35),
+                                      ),
                                     ),
                                     child: Row(
                                       mainAxisSize: MainAxisSize.min,
@@ -210,15 +197,15 @@ class ProfileView extends StatelessWidget {
                                           accId,
                                           style: deskText.copyWith(
                                             fontSize: 11,
-                                            fontWeight: FontWeight.w600,
-                                            color: Colors.white,
+                                            fontWeight: FontWeight.w700,
+                                            color: AppColors.textWhite,
                                           ),
                                         ),
-                                        const SizedBox(width: 5),
+                                        const SizedBox(width: 6),
                                         const Icon(
                                           Icons.copy_rounded,
-                                          size: 11,
-                                          color: Colors.white,
+                                          size: 12,
+                                          color: AppColors.textWhite,
                                         ),
                                       ],
                                     ),
@@ -232,34 +219,36 @@ class ProfileView extends StatelessWidget {
                     ),
                     const SizedBox(height: 16),
                     Divider(
-                        height: 1, color: Colors.white.withValues(alpha: 0.16)),
+                      height: 1,
+                      color: AppColors.textWhite.withValues(alpha: 0.25),
+                    ),
                     const SizedBox(height: 14),
 
-                    // Status and Regulatory Row
+                    // KYC & Regulatory Badges Row
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Obx(() => _buildKycBadge(controller.kycStatus.value)),
                         Container(
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 9, vertical: 4.5),
+                              horizontal: 10, vertical: 5),
                           decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.16),
+                            color: AppColors.textWhite.withValues(alpha: 0.22),
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: const Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Icon(Icons.shield_rounded,
-                                  size: 12, color: Colors.white),
-                              SizedBox(width: 4),
+                                  size: 12, color: AppColors.textWhite),
+                              SizedBox(width: 5),
                               Text(
                                 'SEBI Reg. Client',
                                 style: TextStyle(
                                   fontFamily: 'DeskSans',
                                   fontSize: 10.5,
                                   fontWeight: FontWeight.w700,
-                                  color: Colors.white,
+                                  color: AppColors.textWhite,
                                 ),
                               ),
                             ],
@@ -269,263 +258,258 @@ class ProfileView extends StatelessWidget {
                     ),
                   ],
                 ),
-                ),
               ),
-            ),
-            ),
             ),
 
             const SizedBox(height: 18),
 
-            // 2. Quick Advisory & Compliance Strip
+            // 2. Quick Compliance & Records Strip
             DeskFadeSlideIn(
-              delay: const Duration(milliseconds: 140),
+              delay: const Duration(milliseconds: 90),
               child: DeskCard(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Padding(
-                    padding:
-                        const EdgeInsets.only(left: 4, right: 4, bottom: 12),
-                    child: Text(
-                      'COMPLIANCE & ADVISORY RECORDS',
-                      style: deskText.copyWith(
-                        fontSize: 10.5,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.textSecondary,
-                        letterSpacing: 0.5,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding:
+                          const EdgeInsets.only(left: 4, right: 4, bottom: 12),
+                      child: Text(
+                        'COMPLIANCE & RECORDS',
+                        style: deskText.copyWith(
+                          fontSize: 10.5,
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.textSecondary,
+                          letterSpacing: 0.6,
+                        ),
                       ),
                     ),
-                  ),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: _buildServiceTile(
-                          icon: Icons.assignment_ind_outlined,
-                          label: 'KYC Record',
-                          status: 'Verified/Pending',
-                          onTap: () => Get.toNamed(KycRoutes.kyc),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: _buildServiceTile(
+                            icon: Icons.assignment_ind_outlined,
+                            label: 'KYC Record',
+                            status: 'Identity',
+                            onTap: () => Get.toNamed(KycRoutes.kycIndex),
+                          ),
                         ),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: _buildServiceTile(
-                          icon: Icons.article_outlined,
-                          label: 'MITC Terms',
-                          status: 'Advisory Form',
-                          onTap: () => Get.toNamed(MitcRoutes.mitc),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: _buildServiceTile(
+                            icon: Icons.article_outlined,
+                            label: 'MITC Terms',
+                            status: 'Agreement',
+                            onTap: () => Get.toNamed(MitcRoutes.mitc),
+                          ),
                         ),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: _buildServiceTile(
-                          icon: Icons.receipt_long_outlined,
-                          label: 'Tax Invoices',
-                          status: 'GST Receipts',
-                          onTap: () => Get.toNamed(InvoiceRoutes.invoice),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: _buildServiceTile(
+                            icon: Icons.receipt_long_outlined,
+                            label: 'Invoices',
+                            status: 'Billing',
+                            onTap: () => Get.toNamed(InvoiceRoutes.invoiceIndex),
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                ],
+                      ],
+                    ),
+                  ],
+                ),
               ),
-            ),
             ),
 
             const SizedBox(height: 18),
 
             // 3. Personal Information Card
             DeskFadeSlideIn(
-              delay: const Duration(milliseconds: 190),
+              delay: const Duration(milliseconds: 140),
               child: DeskCard(
-              padding: const EdgeInsets.all(22),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const DeskCardHeader(
-                    title: 'Personal Information',
-                    subtitle: 'Legal details as registered with PAN and Aadhaar',
-                    icon: Icons.badge_outlined,
-                    iconColor: AppColors.primary,
-                    iconBgColor: AppColors.primaryLight,
-                  ),
-                  const SizedBox(height: 18),
-                  const Divider(height: 1, color: AppColors.borderLight),
-                  const SizedBox(height: 18),
-
-                  const DeskLabel('Legal full name · Editable'),
-                  TextFormField(
-                    controller: controller.nameEditController,
-                    keyboardType: TextInputType.name,
-                    textCapitalization: TextCapitalization.words,
-                    textInputAction: TextInputAction.next,
-                    style: deskText,
-                    decoration: _buildInputDecor(
-                      hint: 'Enter your full name',
-                      prefixIcon: Icons.person_outline_rounded,
+                padding: const EdgeInsets.all(22),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const DeskCardHeader(
+                      title: 'Personal Information',
+                      subtitle:
+                          'Legal details as registered with PAN and Aadhaar',
+                      icon: Icons.badge_outlined,
+                      iconColor: AppColors.primary,
+                      iconBgColor: AppColors.primaryLight,
                     ),
-                  ),
-                  const SizedBox(height: 16),
-
-                  const DeskLabel('Registered email · Locked'),
-                  TextFormField(
-                    controller: controller.emailEditController,
-                    enabled: false,
-                    style: deskText,
-                    decoration: _buildInputDecor(
-                      hint: 'Email address',
-                      prefixIcon: Icons.mail_outline_rounded,
-                      enabled: false,
-                      suffixIcon: const Tooltip(
-                        message:
-                            'Email is linked to SEBI compliance and cannot be edited.',
-                        child: Icon(Icons.lock_rounded,
-                            size: 18, color: AppColors.textMuted),
+                    const SizedBox(height: 18),
+                    const Divider(height: 1, color: AppColors.borderLight),
+                    const SizedBox(height: 18),
+                    const DeskLabel('Legal full name · Editable'),
+                    TextFormField(
+                      controller: controller.nameEditController,
+                      keyboardType: TextInputType.name,
+                      textCapitalization: TextCapitalization.words,
+                      textInputAction: TextInputAction.next,
+                      style: deskText,
+                      decoration: _buildInputDecor(
+                        hint: 'Enter your full name',
+                        prefixIcon: Icons.person_outline_rounded,
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 16),
-
-                  const DeskLabel('Phone number · Editable'),
-                  TextFormField(
-                    controller: controller.phoneEditController,
-                    keyboardType: TextInputType.phone,
-                    textInputAction: TextInputAction.done,
-                    style: deskText,
-                    decoration: _buildInputDecor(
-                      hint: '10-digit mobile number',
-                      prefixIcon: Icons.phone_outlined,
+                    const SizedBox(height: 16),
+                    const DeskLabel('Registered email · Locked'),
+                    TextFormField(
+                      controller: controller.emailEditController,
+                      enabled: false,
+                      style: deskText,
+                      decoration: _buildInputDecor(
+                        hint: 'Email address',
+                        prefixIcon: Icons.mail_outline_rounded,
+                        enabled: false,
+                        suffixIcon: const Tooltip(
+                          message:
+                              'Email is linked to SEBI compliance and cannot be edited.',
+                          child: Icon(Icons.lock_rounded,
+                              size: 18, color: AppColors.textMuted),
+                        ),
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 20),
-
-                  Obx(() => DeskButton(
-                        label: 'Save Profile Changes',
-                        loading: controller.isUpdatingProfileInfo.value,
-                        onPressed: controller.isUpdatingProfileInfo.value
-                            ? null
-                            : controller.updateProfileDetails,
-                      )),
-                ],
+                    const SizedBox(height: 16),
+                    const DeskLabel('Phone number · Editable'),
+                    TextFormField(
+                      controller: controller.phoneEditController,
+                      keyboardType: TextInputType.phone,
+                      textInputAction: TextInputAction.done,
+                      style: deskText,
+                      decoration: _buildInputDecor(
+                        hint: '10-digit mobile number',
+                        prefixIcon: Icons.phone_outlined,
+                      ),
+                    ),
+                    const SizedBox(height: 20),
+                    Obx(() => DeskButton(
+                          label: 'Save Profile Changes',
+                          loading: controller.isUpdatingProfileInfo.value,
+                          onPressed: controller.isUpdatingProfileInfo.value
+                              ? null
+                              : controller.updateProfileDetails,
+                        )),
+                  ],
+                ),
               ),
-            ),
             ),
 
             const SizedBox(height: 18),
 
             // 4. Security & Password Card
-            DeskCard(
-              padding: const EdgeInsets.all(22),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const DeskCardHeader(
-                    title: 'Security & Authentication',
-                    subtitle: 'Change or update your portal password',
-                    icon: Icons.lock_outline_rounded,
-                    iconColor: AppColors.primary,
-                    iconBgColor: AppColors.primaryLight,
-                  ),
-                  const SizedBox(height: 18),
-                  const Divider(height: 1, color: AppColors.borderLight),
-                  const SizedBox(height: 18),
-
-                  const DeskLabel('New password'),
-                  Obx(() => TextFormField(
-                        controller: controller.newPasswordController,
-                        obscureText: controller.isNewPasswordHidden.value,
-                        textInputAction: TextInputAction.next,
-                        onChanged: (_) {
-                          if (controller.newPasswordError.value != null) {
-                            controller.newPasswordError.value = null;
-                          }
-                        },
-                        style: deskText,
-                        decoration: _buildPasswordDecor(
-                          hint: 'Minimum 6 characters',
-                          prefixIcon: Icons.lock_outline_rounded,
-                          isHidden: controller.isNewPasswordHidden.value,
-                          errorText: controller.newPasswordError.value,
-                          onToggle: () =>
-                              controller.isNewPasswordHidden.toggle(),
-                        ),
-                      )),
-                  const SizedBox(height: 16),
-
-                  const DeskLabel('Confirm new password'),
-                  Obx(() => TextFormField(
-                        controller: controller.confirmNewPasswordController,
-                        obscureText: controller.isConfirmNewPasswordHidden.value,
-                        textInputAction: TextInputAction.done,
-                        onChanged: (_) {
-                          if (controller.confirmPasswordError.value != null) {
-                            controller.confirmPasswordError.value = null;
-                          }
-                        },
-                        onFieldSubmitted: (_) {
-                          if (!controller.isUpdatingPassword.value) {
-                            controller.updatePassword();
-                          }
-                        },
-                        style: deskText,
-                        decoration: _buildPasswordDecor(
-                          hint: 'Repeat new password',
-                          prefixIcon: Icons.lock_reset_rounded,
-                          isHidden:
+            DeskFadeSlideIn(
+              delay: const Duration(milliseconds: 190),
+              child: DeskCard(
+                padding: const EdgeInsets.all(22),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const DeskCardHeader(
+                      title: 'Security & Password',
+                      subtitle: 'Change or update your portal password',
+                      icon: Icons.lock_outline_rounded,
+                      iconColor: AppColors.primary,
+                      iconBgColor: AppColors.primaryLight,
+                    ),
+                    const SizedBox(height: 18),
+                    const Divider(height: 1, color: AppColors.borderLight),
+                    const SizedBox(height: 18),
+                    const DeskLabel('New password'),
+                    Obx(() => TextFormField(
+                          controller: controller.newPasswordController,
+                          obscureText: controller.isNewPasswordHidden.value,
+                          textInputAction: TextInputAction.next,
+                          onChanged: (_) {
+                            if (controller.newPasswordError.value != null) {
+                              controller.newPasswordError.value = null;
+                            }
+                          },
+                          style: deskText,
+                          decoration: _buildPasswordDecor(
+                            hint: 'Minimum 6 characters',
+                            prefixIcon: Icons.lock_outline_rounded,
+                            isHidden: controller.isNewPasswordHidden.value,
+                            errorText: controller.newPasswordError.value,
+                            onToggle: () =>
+                                controller.isNewPasswordHidden.toggle(),
+                          ),
+                        )),
+                    const SizedBox(height: 16),
+                    const DeskLabel('Confirm new password'),
+                    Obx(() => TextFormField(
+                          controller: controller.confirmNewPasswordController,
+                          obscureText:
                               controller.isConfirmNewPasswordHidden.value,
-                          errorText: controller.confirmPasswordError.value,
-                          onToggle: () =>
-                              controller.isConfirmNewPasswordHidden.toggle(),
+                          textInputAction: TextInputAction.done,
+                          onChanged: (_) {
+                            if (controller.confirmPasswordError.value != null) {
+                              controller.confirmPasswordError.value = null;
+                            }
+                          },
+                          onFieldSubmitted: (_) {
+                            if (!controller.isUpdatingPassword.value) {
+                              controller.updatePassword();
+                            }
+                          },
+                          style: deskText,
+                          decoration: _buildPasswordDecor(
+                            hint: 'Repeat new password',
+                            prefixIcon: Icons.lock_reset_rounded,
+                            isHidden:
+                                controller.isConfirmNewPasswordHidden.value,
+                            errorText: controller.confirmPasswordError.value,
+                            onToggle: () =>
+                                controller.isConfirmNewPasswordHidden.toggle(),
+                          ),
+                        )),
+                    const SizedBox(height: 14),
+                    Row(
+                      children: [
+                        const Icon(Icons.info_outline_rounded,
+                            size: 14, color: AppColors.textSecondary),
+                        const SizedBox(width: 6),
+                        Text(
+                          'Minimum 6 characters with mixed characters',
+                          style: deskText.copyWith(
+                            fontSize: 11,
+                            color: AppColors.textSecondary,
+                          ),
                         ),
-                      )),
-                  const SizedBox(height: 14),
-
-                  Row(
-                    children: [
-                      const Icon(Icons.info_outline_rounded,
-                          size: 14, color: AppColors.textSecondary),
-                      const SizedBox(width: 6),
-                      Text(
-                        'Minimum 6 characters with mixed characters',
-                        style: deskText.copyWith(
-                          fontSize: 11,
-                          color: AppColors.textSecondary,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 18),
-
-                  Obx(() => DeskButton(
-                        label: 'Update Password',
-                        loading: controller.isUpdatingPassword.value,
-                        onPressed: controller.isUpdatingPassword.value
-                            ? null
-                            : controller.updatePassword,
-                      )),
-                ],
+                      ],
+                    ),
+                    const SizedBox(height: 18),
+                    Obx(() => DeskButton(
+                          label: 'Update Password',
+                          loading: controller.isUpdatingPassword.value,
+                          onPressed: controller.isUpdatingPassword.value
+                              ? null
+                              : controller.updatePassword,
+                        )),
+                  ],
+                ),
               ),
             ),
 
             const SizedBox(height: 18),
 
-            // 5. Legal & App Details Card
+            // 5. App Info Card
             DeskCard(
               padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
               child: Row(
                 children: [
                   Container(
-                    width: 38,
-                    height: 38,
+                    width: 40,
+                    height: 40,
+                    padding: const EdgeInsets.all(6),
                     decoration: BoxDecoration(
-                      color: AppColors.cardBlue,
-                      borderRadius: BorderRadius.circular(10),
+                      color: AppColors.primaryLight,
+                      borderRadius: BorderRadius.circular(11),
                     ),
-                    child: const Icon(
-                      Icons.info_outline_rounded,
-                      color: AppColors.primary,
-                      size: 20,
+                    child: Image.asset(
+                      'assets/system/logo_icon.png',
+                      fit: BoxFit.contain,
                     ),
                   ),
                   const SizedBox(width: 14),
@@ -534,10 +518,10 @@ class ProfileView extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'NM Research Partner Pvt Ltd',
+                          'CRM Client Portal',
                           style: deskText.copyWith(
-                            fontSize: 12.5,
-                            fontWeight: FontWeight.w600,
+                            fontSize: 13,
+                            fontWeight: FontWeight.w700,
                             color: AppColors.textHeading,
                           ),
                         ),
@@ -556,70 +540,6 @@ class ProfileView extends StatelessWidget {
               ),
             ),
 
-            const SizedBox(height: 18),
-
-            // 6. Sign Out Card
-            DeskCard(
-              padding: EdgeInsets.zero,
-              child: Material(
-                color: Colors.transparent,
-                borderRadius: BorderRadius.circular(22),
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(22),
-                  onTap: controller.logout,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 20, vertical: 16),
-                    child: Row(
-                      children: [
-                        Container(
-                          width: 44,
-                          height: 44,
-                          decoration: BoxDecoration(
-                            color: AppColors.errorBg,
-                            borderRadius: BorderRadius.circular(13),
-                          ),
-                          child: const Icon(
-                            Icons.logout_rounded,
-                            color: AppColors.error,
-                            size: 21,
-                          ),
-                        ),
-                        const SizedBox(width: 14),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'Sign Out Account',
-                                style: deskText.copyWith(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w700,
-                                  color: AppColors.error,
-                                ),
-                              ),
-                              const SizedBox(height: 2),
-                              Text(
-                                'Securely close session on this device',
-                                style: deskText.copyWith(
-                                  fontSize: 11,
-                                  color: AppColors.textSecondary,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const Icon(
-                          Icons.chevron_right_rounded,
-                          color: AppColors.textMuted,
-                          size: 20,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
             const SizedBox(height: 24),
           ],
         ),
@@ -637,7 +557,7 @@ class ProfileView extends StatelessWidget {
       onTap: onTap,
       pressedScale: 0.96,
       child: Material(
-        color: AppColors.scaffoldBackground,
+        color: AppColors.surfaceElevated,
         borderRadius: BorderRadius.circular(14),
         child: InkWell(
           onTap: onTap,
@@ -650,9 +570,9 @@ class ProfileView extends StatelessWidget {
                   width: 38,
                   height: 38,
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: AppColors.surface,
                     borderRadius: BorderRadius.circular(11),
-                    border: Border.all(color: AppColors.brandGoldBorder, width: 1.2),
+                    border: Border.all(color: AppColors.border, width: 1.1),
                   ),
                   child: Icon(icon, size: 19, color: AppColors.primary),
                 ),
@@ -696,7 +616,7 @@ class ProfileView extends StatelessWidget {
         initial,
         style: deskText.copyWith(
           fontSize: 28,
-          fontWeight: FontWeight.w700,
+          fontWeight: FontWeight.w800,
           color: AppColors.primary,
         ),
       ),
@@ -728,11 +648,11 @@ class ProfileView extends StatelessWidget {
     }
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4.5),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
         color: bg,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: fg.withValues(alpha: 0.2)),
+        border: Border.all(color: fg.withValues(alpha: 0.25)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -781,9 +701,7 @@ class ProfileView extends StatelessWidget {
       prefixIcon: Icon(prefixIcon, size: 20, color: AppColors.textSecondary),
       suffixIcon: IconButton(
         icon: Icon(
-          isHidden
-              ? Icons.visibility_off_outlined
-              : Icons.visibility_outlined,
+          isHidden ? Icons.visibility_off_outlined : Icons.visibility_outlined,
           color: AppColors.textSecondary,
           size: 19,
         ),

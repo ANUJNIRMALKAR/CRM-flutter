@@ -19,8 +19,8 @@ class GlobalBottomSheet extends StatelessWidget {
       child: SingleChildScrollView(
         child: Container(
           decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+            color: Color(0xFFFFFFFF),
+            borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
           ),
           padding: EdgeInsets.all(16),
           child: Column(
@@ -33,7 +33,7 @@ class GlobalBottomSheet extends StatelessWidget {
                   height: 5,
                   margin: EdgeInsets.only(bottom: 12),
                   decoration: BoxDecoration(
-                    color: Colors.grey.shade300,
+                    color: Color(0xFFD6E4F5),
                     borderRadius: BorderRadius.circular(10),
                   ),
                 ),

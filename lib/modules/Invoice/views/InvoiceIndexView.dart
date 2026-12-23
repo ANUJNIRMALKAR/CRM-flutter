@@ -94,7 +94,7 @@ class InvoiceIndexView extends StatelessWidget {
                                             fontFamily: 'DeskSans',
                                             fontSize: 22,
                                             fontWeight: FontWeight.w800,
-                                            color: Colors.white,
+                                            color: AppColors.surface,
                                             letterSpacing: -0.3,
                                           ),
                                         ),
@@ -149,7 +149,7 @@ class InvoiceIndexView extends StatelessWidget {
                                 gradient: selected
                                     ? AppColors.primaryGradient
                                     : null,
-                                color: selected ? null : Colors.white,
+                                color: selected ? null : AppColors.surface,
                                 borderRadius: BorderRadius.circular(20),
                                 border: Border.all(
                                   color: selected
@@ -237,7 +237,7 @@ class InvoiceIndexView extends StatelessWidget {
                             child: Container(
                               padding: const EdgeInsets.all(18),
                               decoration: BoxDecoration(
-                                color: Colors.white,
+                                color: AppColors.surface,
                                 borderRadius: BorderRadius.circular(20),
                                 border: Border.all(
                                     color: AppColors.brandGoldBorder,
@@ -395,7 +395,7 @@ class InvoiceIndexView extends StatelessWidget {
                 fontFamily: 'DeskSans',
                 fontSize: 14,
                 fontWeight: FontWeight.w700,
-                color: Colors.white,
+                color: AppColors.surface,
               ),
             ),
           ],

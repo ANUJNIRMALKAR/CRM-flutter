@@ -71,7 +71,7 @@ class NotificationsBottomSheet extends StatelessWidget {
                       width: double.infinity,
                       padding: const EdgeInsets.symmetric(vertical: 15),
                       decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: AppColors.surface,
                           borderRadius: BorderRadius.circular(16)),
                       child: Text('Notifications',
                           textAlign: TextAlign.center,

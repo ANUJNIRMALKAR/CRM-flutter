@@ -205,7 +205,7 @@ class MainNavController extends GetxController {
         id: DateTime.now().millisecondsSinceEpoch.toString(),
         sender: 'VM-NMRP',
         message:
-            'Dear ${clientDisplayName}, your KYC documents have been submitted to NM Research Partner Desk. Tracking ID: #${DateTime.now().millisecondsSinceEpoch.toString().substring(7)}',
+            'Dear ${clientDisplayName}, your KYC documents have been submitted to CRM Desk. Tracking ID: #${DateTime.now().millisecondsSinceEpoch.toString().substring(7)}',
         time: 'Just now',
         status: 'Delivered',
       ),
@@ -265,7 +265,7 @@ class MainNavController extends GetxController {
       ),
       NotificationItem(
         id: '5',
-        title: 'Welcome to NM Research Partner Desk',
+        title: 'Welcome to CRM Desk',
         message:
             'Client Account initialized with compliance clearance gateway.',
         time: 'Today',
@@ -285,7 +285,7 @@ class MainNavController extends GetxController {
         id: '1',
         sender: 'VM-NMRP',
         message:
-            'NM Research Partner: Welcome to NM Research Partner Desk. Complete your SEBI regulatory KYC to unlock equity advisory channels.',
+            'CRM: Welcome to CRM Desk. Complete your SEBI regulatory KYC to unlock equity advisory channels.',
         time: '10 mins ago',
         status: 'Delivered',
       ),
@@ -293,7 +293,7 @@ class MainNavController extends GetxController {
         id: '2',
         sender: 'VM-NMRP',
         message:
-            'NM Research Partner: Your one-time verification code is 4829. Valid for 10 minutes. Do not share your OTP with anyone.',
+            'CRM: Your one-time verification code is 4829. Valid for 10 minutes. Do not share your OTP with anyone.',
         time: '35 mins ago',
         status: 'Delivered',
       ),

@@ -66,7 +66,7 @@ class ForgotPasswordView extends StatelessWidget {
                               right: -20,
                               child: DeskFloatingOrb(
                                 size: 120,
-                                color: Color(0x3D34D399),
+                                color: Color(0x3DE05A47),
                                 driftY: 8,
                               ),
                             ),
@@ -79,11 +79,11 @@ class ForgotPasswordView extends StatelessWidget {
                                     width: 40,
                                     height: 40,
                                     decoration: BoxDecoration(
-                                      color: Colors.white.withValues(alpha: 0.16),
+                                      color: AppColors.textWhite.withValues(alpha: 0.16),
                                       borderRadius: BorderRadius.circular(12),
                                     ),
                                     child: const Icon(Icons.lock_reset_rounded,
-                                        color: Colors.white, size: 22),
+                                        color: AppColors.textWhite, size: 22),
                                   ),
                                 ),
                                 const SizedBox(height: 14),
@@ -92,7 +92,7 @@ class ForgotPasswordView extends StatelessWidget {
                                   style: deskText.copyWith(
                                     fontSize: 22,
                                     fontWeight: FontWeight.w700,
-                                    color: Colors.white,
+                                    color: AppColors.textWhite,
                                     letterSpacing: -0.4,
                                   ),
                                 ),
@@ -101,7 +101,7 @@ class ForgotPasswordView extends StatelessWidget {
                                   'Enter your registered email to receive a reset link.',
                                   style: deskText.copyWith(
                                     fontSize: 12.5,
-                                    color: Colors.white.withValues(alpha: 0.8),
+                                    color: AppColors.textWhite.withValues(alpha: 0.82),
                                   ),
                                 ),
                               ],

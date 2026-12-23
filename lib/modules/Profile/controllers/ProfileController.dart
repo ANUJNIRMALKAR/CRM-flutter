@@ -269,7 +269,7 @@ class ProfileController extends GetxController {
           child: DeskSheetContent(
               title: 'Sign Out',
               subtitle:
-                  'Are you sure you want to sign out from your NM Research Partner account?',
+                  'Are you sure you want to sign out from your CRM account?',
               children: [
                 DeskButton(
                     label: 'Sign Out',

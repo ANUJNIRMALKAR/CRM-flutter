@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../../models/ServiceExpiryModel.dart';
+import '../../../../themes/colors.dart';
 
 /// Reddish Alert Card displayed directly above the Messages Feed
 /// Shown when isExpired == false AND expiredAlert != null (some services expired, active services remain).
@@ -29,10 +30,10 @@ class ServicePartialExpiryAlertCard extends StatelessWidget {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: const Color(0xFFFEF2F2), // Light reddish alert background
+        color: AppColors.errorBg, // Dark crimson alert background
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: const Color(0xFFFCA5A5), // Reddish alert border
+          color: AppColors.errorBorder, // Crimson alert border
           width: 1.3,
         ),
         boxShadow: [
@@ -52,7 +53,7 @@ class ServicePartialExpiryAlertCard extends StatelessWidget {
               // Red Accent Indicator Bar on Left
               Container(
                 width: 5,
-                color: const Color(0xFFDC2626),
+                color: AppColors.error,
               ),
 
               // Card Content
@@ -69,13 +70,13 @@ class ServicePartialExpiryAlertCard extends StatelessWidget {
                           Container(
                             padding: const EdgeInsets.all(6),
                             decoration: const BoxDecoration(
-                              color: Color(0xFFFEE2E2),
+                              color: AppColors.errorBg,
                               shape: BoxShape.circle,
                             ),
                             child: const Icon(
                               Icons.warning_amber_rounded,
                               size: 18,
-                              color: Color(0xFFDC2626),
+                              color: AppColors.error,
                             ),
                           ),
                           const SizedBox(width: 10),
@@ -88,7 +89,7 @@ class ServicePartialExpiryAlertCard extends StatelessWidget {
                                   style: TextStyle(
                                     fontSize: 14.5,
                                     fontWeight: FontWeight.w800,
-                                    color: Color(0xFF991B1B), // Dark crimson
+                                    color: AppColors.textHeading, // Dark crimson
                                     letterSpacing: -0.2,
                                   ),
                                 ),
@@ -98,7 +99,7 @@ class ServicePartialExpiryAlertCard extends StatelessWidget {
                                   style: TextStyle(
                                     fontSize: 10.5,
                                     fontWeight: FontWeight.w700,
-                                    color: Color(0xFFDC2626),
+                                    color: AppColors.error,
                                     letterSpacing: 0.5,
                                   ),
                                 ),
@@ -113,7 +114,7 @@ class ServicePartialExpiryAlertCard extends StatelessWidget {
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 10, vertical: 6),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFDC2626),
+                                color: AppColors.error,
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: const Row(
@@ -147,7 +148,7 @@ class ServicePartialExpiryAlertCard extends StatelessWidget {
                         style: const TextStyle(
                           fontSize: 12.5,
                           fontWeight: FontWeight.w500,
-                          color: Color(0xFF7F1D1D),
+                          color: AppColors.textSecondary,
                           height: 1.38,
                         ),
                       ),
@@ -167,10 +168,10 @@ class ServicePartialExpiryAlertCard extends StatelessWidget {
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 9, vertical: 4),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFFEE2E2),
+                                color: AppColors.errorBg,
                                 borderRadius: BorderRadius.circular(8),
                                 border: Border.all(
-                                  color: const Color(0xFFFECACA),
+                                  color: AppColors.errorBorder,
                                   width: 1,
                                 ),
                               ),
@@ -183,7 +184,7 @@ class ServicePartialExpiryAlertCard extends StatelessWidget {
                                     child: Icon(
                                       Icons.cancel_rounded,
                                       size: 12,
-                                      color: Color(0xFFDC2626),
+                                      color: AppColors.error,
                                     ),
                                   ),
                                   const SizedBox(width: 5),
@@ -193,7 +194,7 @@ class ServicePartialExpiryAlertCard extends StatelessWidget {
                                       style: const TextStyle(
                                         fontSize: 11,
                                         fontWeight: FontWeight.w700,
-                                        color: Color(0xFF991B1B),
+                                        color: AppColors.textHeading,
                                         height: 1.25,
                                       ),
                                       softWrap: true,

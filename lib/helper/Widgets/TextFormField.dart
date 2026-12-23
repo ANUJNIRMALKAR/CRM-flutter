@@ -56,7 +56,7 @@ class TextFormInput extends StatelessWidget {
         ),
 
         filled: true,
-        fillColor: Colors.white,
+        fillColor: Color(0xFFF4F8FD),
 
 // --------------------------------------------------------
 // NORMAL BORDER
@@ -77,7 +77,7 @@ class TextFormInput extends StatelessWidget {
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(
-            color: Color(0xFF1E52FE),
+            color: Color(0xFF3B82F6),
             width: 1.3,
           ),
         ),
@@ -194,7 +194,7 @@ class FormDropdownSearch extends StatelessWidget {
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
               borderSide: const BorderSide(
-                color: Color(0xFF1E52FE),
+                color: Color(0xFF3B82F6),
               ),
             ),
           ),
@@ -223,7 +223,7 @@ class FormDropdownSearch extends StatelessWidget {
                 ? const Icon(
                     Icons.check,
                     size: 18,
-                    color: Color(0xFF1E52FE),
+                    color: Color(0xFF3B82F6),
                   )
                 : null,
             enabled: !isDisabled,
@@ -273,7 +273,7 @@ class FormDropdownSearch extends StatelessWidget {
           ),
 
           filled: true,
-          fillColor: Colors.white,
+          fillColor: Color(0xFFF4F8FD),
 
 // ------------------------------------------------------
 // NORMAL BORDER
@@ -294,7 +294,7 @@ class FormDropdownSearch extends StatelessWidget {
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: const BorderSide(
-              color: Color(0xFF1E52FE),
+              color: Color(0xFF3B82F6),
               width: 1.3,
             ),
           ),

@@ -49,7 +49,7 @@ class _MitcAgreementPreviewModalState extends State<MitcAgreementPreviewModal> {
     super.initState();
     _controller = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
-      ..setBackgroundColor(const Color(0xFFF1F3FA))
+      ..setBackgroundColor(AppColors.surface)
       ..setNavigationDelegate(
         NavigationDelegate(
           onProgress: (int progress) {
@@ -112,7 +112,7 @@ class _MitcAgreementPreviewModalState extends State<MitcAgreementPreviewModal> {
             width: 44,
             height: 4,
             decoration: BoxDecoration(
-              color: const Color(0xFFCBD5E1),
+              color: AppColors.border,
               borderRadius: BorderRadius.circular(10),
             ),
           ),
@@ -131,7 +131,7 @@ class _MitcAgreementPreviewModalState extends State<MitcAgreementPreviewModal> {
                           tooltip: 'Download PDF',
                           icon: const Icon(
                             Icons.download_rounded,
-                            color: Color(0xFF10B981),
+                            color: AppColors.primary,
                             size: 24,
                           ),
                         ),
@@ -153,13 +153,13 @@ class _MitcAgreementPreviewModalState extends State<MitcAgreementPreviewModal> {
           if (_isLoading)
             LinearProgressIndicator(
               value: _progress > 0 ? _progress : null,
-              backgroundColor: const Color(0xFFE2E8F0),
+              backgroundColor: AppColors.surfaceElevated,
               valueColor:
-                  const AlwaysStoppedAnimation<Color>(Color(0xFF10B981)),
+                  const AlwaysStoppedAnimation<Color>(AppColors.primary),
               minHeight: 2.5,
             )
           else
-            const Divider(height: 1, thickness: 1, color: Color(0xFFE9EDF5)),
+            const Divider(height: 1, thickness: 1, color: AppColors.borderLight),
 
           // Body: WebView or Error Fallback
           Expanded(

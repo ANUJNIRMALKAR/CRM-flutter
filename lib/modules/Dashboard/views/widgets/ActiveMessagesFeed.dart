@@ -62,7 +62,7 @@ class ActiveMessagesFeed extends StatelessWidget {
           child: Center(
             child: CircularProgressIndicator(
               strokeWidth: 2.5,
-              color: Color(0xFF6366F1),
+              color: AppColors.primary,
             ),
           ),
         );
@@ -123,7 +123,7 @@ class ActiveMessagesFeed extends StatelessWidget {
 
               return Container(
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: AppColors.surface,
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
                     color: AppColors.brandGoldBorder,
@@ -131,7 +131,7 @@ class ActiveMessagesFeed extends StatelessWidget {
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFF64748B)
+                      color: AppColors.textSecondary
                           .withValues(alpha: 0.05),
                       blurRadius: 12,
                       offset: const Offset(0, 3),
@@ -172,7 +172,7 @@ class ActiveMessagesFeed extends StatelessWidget {
                               style: const TextStyle(
                                 fontFamily: 'DeskSans',
                                 fontSize: 14,
-                                color: Color(0xFF1E293B),
+                                color: AppColors.textHeading,
                                 height: 1.55,
                                 fontWeight: FontWeight.w500,
                               ),
@@ -183,7 +183,7 @@ class ActiveMessagesFeed extends StatelessWidget {
                             // Divider
                             Container(
                               height: 1,
-                              color: const Color(0xFFF1F5F9),
+                              color: AppColors.surfaceElevated,
                             ),
 
                             const SizedBox(height: 12),
@@ -194,7 +194,7 @@ class ActiveMessagesFeed extends StatelessWidget {
                                 const Icon(
                                   Icons.calendar_month_outlined,
                                   size: 15,
-                                  color: Color(0xFF94A3B8),
+                                  color: AppColors.textMuted,
                                 ),
 
                                 const SizedBox(width: 6),
@@ -205,7 +205,7 @@ class ActiveMessagesFeed extends StatelessWidget {
                                     style: const TextStyle(
                                       fontFamily: 'DeskSans',
                                       fontSize: 11.5,
-                                      color: Color(0xFF64748B),
+                                      color: AppColors.textSecondary,
                                       fontWeight: FontWeight.w500,
                                     ),
                                   ),
@@ -239,12 +239,12 @@ class ActiveMessagesFeed extends StatelessWidget {
                                           vertical: 7,
                                         ),
                                         decoration: BoxDecoration(
-                                          color: const Color(0xFFEEF2FF),
+                                          color: AppColors.primaryLight,
                                           borderRadius:
                                           BorderRadius.circular(8),
                                           border: Border.all(
                                             color:
-                                            const Color(0xFFE0E7FF),
+                                            AppColors.border,
                                           ),
                                         ),
                                         child: const Row(
@@ -253,7 +253,7 @@ class ActiveMessagesFeed extends StatelessWidget {
                                             Icon(
                                               Icons.attach_file_rounded,
                                               size: 14,
-                                              color: Color(0xFF6366F1),
+                                              color: AppColors.primary,
                                             ),
                                             SizedBox(width: 4),
                                             Text(

@@ -24,7 +24,7 @@ class ComplianceStatus extends StatelessWidget {
           strokeWidth: 1.4,
           child: Container(
             decoration: BoxDecoration(
-                color: Colors.white,
+                color: AppColors.surface,
                 borderRadius: BorderRadius.circular(22),
                 boxShadow: AppColors.elevatedShadow),
             clipBehavior: Clip.antiAlias,
@@ -165,7 +165,7 @@ class ComplianceGroup extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.fromLTRB(18, 17, 18, 8),
           decoration: BoxDecoration(
-              color: Colors.white,
+              color: AppColors.surface,
               borderRadius: BorderRadius.circular(18),
               border: Border.all(color: AppColors.brandGoldBorder, width: 1.2),
               boxShadow: AppColors.cardShadow),
@@ -283,7 +283,7 @@ class DeskFactTile extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(15),
         border: Border.all(color: AppColors.brandGoldBorder, width: 1.1),
         boxShadow: AppColors.cardShadow,

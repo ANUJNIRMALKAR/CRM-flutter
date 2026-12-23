@@ -154,7 +154,7 @@ class _SelectSingleFormState extends State<SelectSingleForm> {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: AppColors.surface,
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: Colors.grey.shade300),
               boxShadow: [

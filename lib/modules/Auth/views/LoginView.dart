@@ -18,18 +18,17 @@ class LoginView extends StatefulWidget {
 }
 
 class _LoginViewState extends State<LoginView> {
-  late int _tabIndex;
+  late bool _isRegister;
 
   @override
   void initState() {
     super.initState();
-    _tabIndex = widget.initialTab.clamp(0, 1);
+    _isRegister = widget.initialTab == 1;
   }
 
-  void _switchTab(int idx) {
-    if (_tabIndex == idx) return;
+  void _toggleMode() {
     FocusScope.of(context).unfocus();
-    setState(() => _tabIndex = idx);
+    setState(() => _isRegister = !_isRegister);
   }
 
   @override
@@ -38,172 +37,216 @@ class _LoginViewState extends State<LoginView> {
         ? Get.find<AuthController>()
         : Get.put(AuthController(), permanent: true);
 
-    final isRegister = _tabIndex == 1;
-
     return Scaffold(
-      backgroundColor: AppColors.primaryDark,
+      backgroundColor: const Color(0xFF4B93EC),
       body: GestureDetector(
         onTap: () => FocusScope.of(context).unfocus(),
-        child: Column(
+        child: Stack(
           children: [
-            // 1. Curved Obsidian Emerald Split-Header
+            // Full-bleed Sky-Blue Airy Gradient matching reference image
             Container(
-              width: double.infinity,
               decoration: const BoxDecoration(
-                gradient: AppColors.headerGradient,
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Color(0xFF3B82F6),
+                    Color(0xFF60A5FA),
+                    Color(0xFFBFDBFE),
+                    Color(0xFFEAF3FD),
+                  ],
+                  stops: [0.0, 0.35, 0.72, 1.0],
+                ),
               ),
-              child: SafeArea(
-                bottom: false,
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(22, 18, 22, 18),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Container(
-                            width: 56,
-                            height: 56,
-                            padding: const EdgeInsets.all(3),
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(14),
-                              border: Border.all(
-                                  color: AppColors.goldBright, width: 1.8),
+            ),
+            Positioned.fill(
+              child: IgnorePointer(
+                child: CustomPaint(
+                  painter: _AuthDiagonalPainter(),
+                ),
+              ),
+            ),
+
+            SafeArea(
+              child: Center(
+                child: SingleChildScrollView(
+                  physics: const BouncingScrollPhysics(),
+                  padding: const EdgeInsets.fromLTRB(22, 20, 22, 32),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 480),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        // Top Compact Brand Header
+                        Row(
+                          children: [
+                            Container(
+                              width: 46,
+                              height: 46,
+                              padding: const EdgeInsets.all(6),
+                              decoration: BoxDecoration(
+                                color: AppColors.surface,
+                                borderRadius: BorderRadius.circular(14),
+                                border: Border.all(
+                                  color: AppColors.brandGold,
+                                  width: 1.5,
+                                ),
+                              ),
+                              child: Image.asset(
+                                'assets/system/logo_icon.png',
+                                fit: BoxFit.contain,
+                              ),
                             ),
-                            child: Image.asset(
-                              'assets/system/logo_icon.png',
-                              fit: BoxFit.contain,
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'CRM',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: deskText.copyWith(
+                                      fontSize: 13.5,
+                                      fontWeight: FontWeight.w800,
+                                      color: AppColors.textWhite,
+                                      letterSpacing: 0.6,
+                                    ),
+                                  ),
+                                  Text(
+                                    _isRegister
+                                        ? 'CLIENT ONBOARDING'
+                                        : 'CLIENT PORTAL',
+                                    style: deskText.copyWith(
+                                      fontSize: 9.5,
+                                      fontWeight: FontWeight.w700,
+                                      color: AppColors.textWhite
+                                          .withValues(alpha: 0.9),
+                                      letterSpacing: 1.4,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
-                          ),
-                          const SizedBox(width: 14),
-                          Expanded(
+                          ],
+                        ),
+
+                        const SizedBox(height: 26),
+
+                        // Editorial Headline (no tab bar)
+                        AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 240),
+                          child: Align(
+                            key: ValueKey<bool>(_isRegister),
+                            alignment: Alignment.centerLeft,
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  'NM RESEARCH PARTNER',
+                                  _isRegister
+                                      ? 'Open your\nadvisory account.'
+                                      : 'Welcome back\nto your desk.',
                                   style: deskText.copyWith(
-                                    fontSize: 15,
+                                    fontSize: 28,
                                     fontWeight: FontWeight.w800,
-                                    color: Colors.white,
-                                    letterSpacing: 0.6,
+                                    color: AppColors.textWhite,
+                                    height: 1.18,
+                                    letterSpacing: -0.5,
                                   ),
                                 ),
-                                const SizedBox(height: 2),
+                                const SizedBox(height: 8),
                                 Text(
-                                  isRegister
-                                      ? 'PRIVATE LIMITED · ONBOARDING'
-                                      : 'PRIVATE LIMITED · CLIENT PORTAL',
+                                  _isRegister
+                                      ? '2-minute paperless onboarding compliant with SEBI norms.'
+                                      : 'Sign in for market research calls & compliance updates.',
                                   style: deskText.copyWith(
-                                    fontSize: 9.5,
-                                    fontWeight: FontWeight.w700,
-                                    color: AppColors.goldBright,
-                                    letterSpacing: 1.2,
+                                    fontSize: 13,
+                                    color: AppColors.textWhite
+                                        .withValues(alpha: 0.78),
                                   ),
                                 ),
                               ],
                             ),
                           ),
-                        ],
-                      ),
-                      const SizedBox(height: 16),
-                      AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 220),
-                        child: Align(
-                          key: ValueKey<int>(_tabIndex),
-                          alignment: Alignment.centerLeft,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                isRegister
-                                    ? 'Open your client account.'
-                                    : 'Sign in to your trading desk.',
-                                style: deskText.copyWith(
-                                  fontSize: 21,
-                                  fontWeight: FontWeight.w700,
-                                  color: Colors.white,
-                                  letterSpacing: -0.3,
-                                ),
-                              ),
-                              const SizedBox(height: 4),
-                              Text(
-                                isRegister
-                                    ? 'Paperless 2-minute onboarding compliant with SEBI norms.'
-                                    : 'Real-time market communications & regulatory portal.',
-                                style: deskText.copyWith(
-                                  fontSize: 12,
-                                  color: Colors.white.withValues(alpha: 0.78),
-                                ),
-                              ),
-                            ],
+                        ),
+
+                        const SizedBox(height: 24),
+
+                        // Floating Alabaster Cream Auth Card
+                        AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 280),
+                          switchInCurve: Curves.easeOutCubic,
+                          switchOutCurve: Curves.easeInCubic,
+                          transitionBuilder: (child, anim) => FadeTransition(
+                            opacity: anim,
+                            child: SlideTransition(
+                              position: Tween<Offset>(
+                                begin: const Offset(0, 0.04),
+                                end: Offset.zero,
+                              ).animate(anim),
+                              child: child,
+                            ),
+                          ),
+                          child: KeyedSubtree(
+                            key: ValueKey<bool>(_isRegister),
+                            child: _isRegister
+                                ? _buildRegisterCard(context, controller)
+                                : _buildLoginCard(context, controller),
                           ),
                         ),
-                      ),
-                      const SizedBox(height: 10),
-                      const DeskCometWave(
-                        color: AppColors.goldBright,
-                        height: 20,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
 
-            // 2. Overlapping Rounded White Form Sheet
-            Expanded(
-              child: Container(
-                width: double.infinity,
-                decoration: const BoxDecoration(
-                  color: AppColors.scaffoldBackground,
-                  borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-                ),
-                clipBehavior: Clip.antiAlias,
-                child: SingleChildScrollView(
-                  physics: const BouncingScrollPhysics(),
-                  padding: const EdgeInsets.fromLTRB(22, 22, 22, 34),
-                  child: Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 520),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          DeskSegmentedTabs(
-                            labels: const ['Sign In', 'Create Account'],
-                            icons: const [
-                              Icons.login_rounded,
-                              Icons.person_add_alt_1_rounded,
-                            ],
-                            selectedIndex: _tabIndex,
-                            onChanged: _switchTab,
-                          ),
-                          const SizedBox(height: 20),
+                        const SizedBox(height: 18),
 
-                          AnimatedSwitcher(
-                            duration: const Duration(milliseconds: 240),
-                            switchInCurve: Curves.easeOutCubic,
-                            switchOutCurve: Curves.easeInCubic,
-                            transitionBuilder: (child, anim) => FadeTransition(
-                              opacity: anim,
-                              child: SlideTransition(
-                                position: Tween<Offset>(
-                                  begin: const Offset(0.03, 0),
-                                  end: Offset.zero,
-                                ).animate(anim),
-                                child: child,
+                        // Unique Bottom Mode Switcher Card (replaces old segmented tabs)
+                        Material(
+                          color: AppColors.surface,
+                          borderRadius: BorderRadius.circular(18),
+                          child: InkWell(
+                            onTap: _toggleMode,
+                            borderRadius: BorderRadius.circular(18),
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 18, vertical: 15),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(18),
+                                border: Border.all(
+                                  color: AppColors.border,
+                                ),
+                              ),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Flexible(
+                                    child: Text(
+                                      _isRegister
+                                          ? 'Already have an account? '
+                                          : 'New to CRM? ',
+                                      style: deskText.copyWith(
+                                        fontSize: 13,
+                                        color: AppColors.textSecondary,
+                                      ),
+                                    ),
+                                  ),
+                                  Text(
+                                    _isRegister ? 'Sign In' : 'Create Account',
+                                    style: deskText.copyWith(
+                                      fontSize: 13.5,
+                                      fontWeight: FontWeight.w800,
+                                      color: AppColors.primaryDark,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 6),
+                                  const Icon(
+                                    Icons.arrow_forward_rounded,
+                                    size: 16,
+                                    color: AppColors.primaryDark,
+                                  ),
+                                ],
                               ),
                             ),
-                            child: KeyedSubtree(
-                              key: ValueKey<int>(_tabIndex),
-                              child: isRegister
-                                  ? _buildRegisterCard(context, controller)
-                                  : _buildLoginCard(context, controller),
-                            ),
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
@@ -220,12 +263,12 @@ class _LoginViewState extends State<LoginView> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Container(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(22),
           decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(22),
-            border: Border.all(color: AppColors.brandGoldBorder, width: 1.25),
-            boxShadow: AppColors.cardShadow,
+            color: AppColors.surface,
+            borderRadius: BorderRadius.circular(26),
+            border: Border.all(color: AppColors.border, width: 1.2),
+            boxShadow: AppColors.elevatedShadow,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -308,7 +351,7 @@ class _LoginViewState extends State<LoginView> {
                     style: TextStyle(
                       fontFamily: 'DeskSans',
                       fontSize: 13,
-                      fontWeight: FontWeight.w600,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                 ),
@@ -323,37 +366,31 @@ class _LoginViewState extends State<LoginView> {
                         ? null
                         : controller.submitLogin,
                   )),
+              const SizedBox(height: 16),
+
+              // Compact Trust Footer inside card
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    _buildMicroTrust(Icons.lock_rounded, '256-Bit SSL'),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                      child: Container(
+                          width: 1, height: 14, color: AppColors.border),
+                    ),
+                    _buildMicroTrust(Icons.shield_outlined, 'SEBI Regulated'),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                      child: Container(
+                          width: 1, height: 14, color: AppColors.border),
+                    ),
+                    _buildMicroTrust(Icons.bolt_rounded, 'Instant Desk'),
+                  ],
+                ),
+              ),
             ],
-          ),
-        ),
-        const SizedBox(height: 16),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: AppColors.brandGoldBorder, width: 1.0),
-          ),
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                _buildMicroTrust(Icons.lock_rounded, '256-Bit SSL'),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
-                  child: Container(
-                      width: 1, height: 14, color: AppColors.borderLight),
-                ),
-                _buildMicroTrust(Icons.shield_outlined, 'SEBI Regulated'),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
-                  child: Container(
-                      width: 1, height: 14, color: AppColors.borderLight),
-                ),
-                _buildMicroTrust(Icons.bolt_rounded, 'Instant Desk'),
-              ],
-            ),
           ),
         ),
       ],
@@ -362,12 +399,12 @@ class _LoginViewState extends State<LoginView> {
 
   Widget _buildRegisterCard(BuildContext context, AuthController controller) {
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(22),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: AppColors.brandGoldBorder, width: 1.25),
-        boxShadow: AppColors.cardShadow,
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(26),
+        border: Border.all(color: AppColors.border, width: 1.2),
+        boxShadow: AppColors.elevatedShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -389,7 +426,7 @@ class _LoginViewState extends State<LoginView> {
               ),
             ),
           ),
-          const SizedBox(height: 15),
+          const SizedBox(height: 14),
 
           const DeskLabel('Email address'),
           DeskAnimatedInput(
@@ -408,7 +445,7 @@ class _LoginViewState extends State<LoginView> {
               ),
             ),
           ),
-          const SizedBox(height: 15),
+          const SizedBox(height: 14),
 
           const DeskLabel('Mobile number · +91'),
           DeskAnimatedInput(
@@ -431,7 +468,7 @@ class _LoginViewState extends State<LoginView> {
               ),
             ),
           ),
-          const SizedBox(height: 15),
+          const SizedBox(height: 14),
 
           const DeskLabel('Password'),
           Obx(() => DeskAnimatedInput(
@@ -463,7 +500,7 @@ class _LoginViewState extends State<LoginView> {
                   ),
                 ),
               )),
-          const SizedBox(height: 15),
+          const SizedBox(height: 14),
 
           const DeskLabel('Confirm password'),
           Obx(() => DeskAnimatedInput(
@@ -503,7 +540,7 @@ class _LoginViewState extends State<LoginView> {
             decoration: BoxDecoration(
               color: AppColors.scaffoldBackground,
               borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: AppColors.brandGoldBorder, width: 1.0),
+              border: Border.all(color: AppColors.border, width: 1.0),
             ),
             child: Obx(() => Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -534,11 +571,11 @@ class _LoginViewState extends State<LoginView> {
                             children: [
                               const TextSpan(text: 'I agree to the '),
                               TextSpan(
-                                text: 'NM Research Partner Terms & Conditions',
+                                text: 'CRM Terms & Conditions',
                                 style: const TextStyle(
                                   fontFamily: 'DeskSans',
                                   color: AppColors.primary,
-                                  fontWeight: FontWeight.w600,
+                                  fontWeight: FontWeight.w700,
                                   decoration: TextDecoration.underline,
                                 ),
                                 recognizer: TapGestureRecognizer()
@@ -590,4 +627,23 @@ class _LoginViewState extends State<LoginView> {
       ],
     );
   }
+}
+
+class _AuthDiagonalPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = AppColors.brandGold.withValues(alpha: 0.08)
+      ..style = PaintingStyle.fill;
+
+    final path = Path()
+      ..moveTo(size.width * 0.42, 0)
+      ..lineTo(size.width, 0)
+      ..lineTo(size.width, size.height * 0.34)
+      ..close();
+    canvas.drawPath(path, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

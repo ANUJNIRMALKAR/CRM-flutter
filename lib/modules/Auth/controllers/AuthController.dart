@@ -124,7 +124,7 @@ class AuthController extends GetxController {
     }
     if (!agreeToTerms.value) {
       _showSnackbar('Terms Required',
-          'Please agree to NM Research Partner terms & SEBI regulatory conditions.');
+          'Please agree to CRM terms & SEBI regulatory conditions.');
       return;
     }
 
